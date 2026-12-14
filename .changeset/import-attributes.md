@@ -5,9 +5,11 @@
 '@svg-use/webpack': minor
 ---
 
-Support import attributes as an alternative to the `?svgUse` query:
+Support import attributes, now the recommended way to opt into svg-use:
 `import { Component } from './arrow.svg' with { type: 'svg-use' }`, and
-`with { type: 'svg-use', theme: 'none' }` in place of `?svgUse&noTheme`.
+`with { type: 'svg-use', theme: 'none' }` in place of `?svgUse&noTheme`. The
+`?svgUse` query keeps working, as a fallback for toolchains without import
+attributes support.
 
 - `@svg-use/rollup`: resolves imports with svg-use attributes (Rollup 4.0.0+).
 - `@svg-use/vite`: rewrites them to the equivalent query, in dev and builds
