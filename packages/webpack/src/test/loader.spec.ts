@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { describe, test, expect } from 'vitest';
 
-import { compile } from './compiler.js';
+import { compile, compileBundle, importAttributeRules } from './compiler.js';
 
 const svgFixturePath = '__fixtures__/arrow.svg';
 
@@ -120,3 +120,37 @@ describe('plugin options', () => {
 });
 
 // TODO: Add a test that is even more integration-y, checking usage in a JS/TS file
+
+describe('import attributes', () => {
+  test('matches rules by import attributes, including in the same module and dynamic imports', async () => {
+    const { stats, filesystem, outputPath } = await compileBundle(
+      '__fixtures__/attributes.js',
+      importAttributeRules({
+        svgAssetFilename: 'images/[name]-[contenthash].[ext]',
+      }),
+    );
+
+    const statsJson = stats.toJson({ assets: true });
+    const svgAssets = (statsJson.assets ?? [])
+      .filter((asset) => asset.name.endsWith('.svg'))
+      .map((asset) =>
+        filesystem.readFileSync(path.join(outputPath, asset.name), 'utf8'),
+      );
+
+    // themed, unthemed, and the untouched original
+    expect(svgAssets).toHaveLength(3);
+    expect(
+      svgAssets.filter((svg) =>
+        String(svg).includes('var(--svg-use-color-primary, currentColor)'),
+      ),
+    ).toHaveLength(1);
+    expect(
+      svgAssets.filter((svg) => String(svg).includes('id="use-href-target"')),
+    ).toHaveLength(2);
+
+    const bundle = String(
+      filesystem.readFileSync(path.join(outputPath, 'bundle.js'), 'utf8'),
+    );
+    expect(bundle).toContain('createThemedExternalSvg');
+  });
+});

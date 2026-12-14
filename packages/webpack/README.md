@@ -123,6 +123,94 @@ import { createThemedExternalSvg } from '@svg-use/react';
 export const Arrow = createThemedExternalSvg({ url, id });
 ```
 
+### Optional: Use import attributes
+
+Instead of a query, you can opt into svg-use with
+[import attributes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import/with).
+`with { type: 'svg-use' }` is equivalent to `?svgUse`, and
+`with { type: 'svg-use', theme: 'none' }` is equivalent to `?svgUse&noTheme`:
+
+```tsx
+import { Component as Arrow } from './arrow.svg' with { type: 'svg-use' };
+import { Component as ArrowNoTheme } from './arrow.svg' with {
+  type: 'svg-use',
+  theme: 'none',
+};
+
+// Dynamic imports work too
+const loadArrow = () => import('./arrow.svg', { with: { type: 'svg-use' } });
+```
+
+Any other value for `theme` fails the build. Imports of SVGs without the
+attributes (or the query) are left to your other plugins and loaders.
+
+#### Requirements
+
+- **webpack 5.92.0** or later, which added the
+  [`Rule.with`](https://webpack.js.org/configuration/module/#rulewith)
+  condition. Earlier versions reject the configuration below.
+- Your JS/TS loader must keep the import attributes in its output. For
+  `swc-loader`, set `jsc.experimental.keepImportAttributes: true`; swc removes
+  them by default, and the SVG then fails to parse as JS.
+
+Match the attributes with `Rule.with`. webpack applies every matching rule, so
+put the alternatives in a single `oneOf`:
+
+```js
+const svgUseOptions = {
+  svgAssetFilename: 'svgAssets/[name]-[contenthash].[ext]',
+};
+
+const config = {
+  module: {
+    rules: [
+      {
+        test: /\.svg$/i,
+        with: { type: 'svg-use' },
+        oneOf: [
+          {
+            // `with { type: 'svg-use', theme: 'none' }`
+            with: { theme: 'none' },
+            type: 'javascript/auto',
+            use: [
+              {
+                loader: '@svg-use/webpack',
+                options: { ...svgUseOptions, getThemeSubstitutions: null },
+              },
+            ],
+          },
+          {
+            // `with { type: 'svg-use' }`
+            type: 'javascript/auto',
+            use: [{ loader: '@svg-use/webpack', options: svgUseOptions }],
+          },
+        ],
+      },
+      // ...the `?svgUse` rule from above, and your other rules
+    ],
+  },
+};
+```
+
+If you also have a catch-all rule for SVGs (such as `type: 'asset/resource'`),
+make it the last alternative in the same `oneOf`, otherwise its `type` wins.
+
+#### TypeScript
+
+Typing imports by their attributes requires **TypeScript 7.1** or later. Add the
+separate declarations next to the default ones, in `src/client.d.ts`:
+
+```ts
+/// <reference types="@svg-use/webpack/client-import-attributes" />
+```
+
+They are kept apart from `@svg-use/webpack/client`, because earlier versions of
+TypeScript cannot parse them. TypeScript also needs a `module` setting that
+supports import attributes, such as `esnext`, `nodenext` or `preserve`. If you
+use Prettier, add `**/client-import-attributes.d.ts` (or your own declarations
+with import attributes) to `.prettierignore`, since Prettier cannot parse them
+yet.
+
 ## Worked example
 
 [Consult examples/webpack-react for a worked example.](/examples/webpack-react/)

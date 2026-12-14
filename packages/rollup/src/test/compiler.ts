@@ -17,9 +17,9 @@ export async function build(
 
   // generate output specific code in-memory
   const { output } = await bundle.generate({
-    ...outputOptions,
-    file: 'bundle.js',
+    ...(outputOptions.dir === undefined && { file: 'bundle.js' }),
     format: 'es',
+    ...outputOptions,
   });
 
   return output;

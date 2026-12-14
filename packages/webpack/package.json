@@ -25,9 +25,11 @@
       }
     },
     "./package.json": "./package.json",
-    "./client": "./client.d.ts"
+    "./client": "./client.d.ts",
+    "./client-import-attributes": "./client-import-attributes.d.ts"
   },
   "files": [
+    "client-import-attributes.d.ts",
     "client.d.ts",
     "dist/**/*",
     "!dist/**/*.tsbuildinfo"

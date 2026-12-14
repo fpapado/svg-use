@@ -6,3 +6,7 @@ package.json
 # auto-generated
 examples/shared-library/src/icons
 examples/shared-library/src/index.ts
+
+# Prettier cannot parse import attributes in ambient module declarations
+# (TypeScript 7.1+) yet
+**/client-import-attributes.d.ts

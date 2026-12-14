@@ -180,3 +180,66 @@ describe('plugin options', () => {
     `);
   });
 });
+
+describe('import attributes', () => {
+  test('converts `with { type: "svg-use" }` imports, same as ?svgUse', async () => {
+    const [withQuery, withAttributes] = await Promise.all([
+      build('__fixtures__/input.js', {}),
+      build('__fixtures__/inputAttributes.js', {}),
+    ]);
+
+    expect(findAsset(withAttributes, svgFixturePath)?.source).toEqual(
+      findAsset(withQuery, svgFixturePath)?.source,
+    );
+    expect(findEntryChunk(withAttributes).code).toEqual(
+      findEntryChunk(withQuery).code,
+    );
+  });
+
+  test('converts `with { type: "svg-use", theme: "none" }` imports, same as ?svgUse&noTheme', async () => {
+    const [withQuery, withAttributes] = await Promise.all([
+      build('__fixtures__/inputNoTheme.js', {}),
+      build('__fixtures__/inputAttributesNoTheme.js', {}),
+    ]);
+
+    expect(findAsset(withAttributes, svgFixturePath)?.source).toEqual(
+      findAsset(withQuery, svgFixturePath)?.source,
+    );
+    expect(findEntryChunk(withAttributes).code).toEqual(
+      findEntryChunk(withQuery).code,
+    );
+  });
+
+  test('converts dynamic imports with import attributes', async () => {
+    const output = await build(
+      '__fixtures__/inputAttributesDynamic.js',
+      {},
+      // Dynamic imports produce multiple chunks
+      { dir: 'dist' },
+    );
+
+    expect(findAsset(output, svgFixturePath)?.source).toContain(
+      'var(--svg-use-color-primary, currentColor)',
+    );
+
+    const svgChunk = output.find(
+      (v): v is OutputChunk =>
+        v.type === 'chunk' && v.facadeModuleId?.endsWith('?svgUse') === true,
+    );
+    expect(svgChunk?.code).toContain('createThemedExternalSvg');
+    // The attributes are consumed by the plugin, and not emitted
+    expect(findEntryChunk(output).code).not.toContain('svg-use');
+  });
+
+  test('fails on an unsupported theme attribute', async () => {
+    await expect(
+      build('__fixtures__/inputAttributesInvalidTheme.js', {}),
+    ).rejects.toThrow(/Unsupported value for the "theme" import attribute/);
+  });
+
+  test('fails when the import is not an SVG', async () => {
+    await expect(
+      build('__fixtures__/inputAttributesNotSvg.js', {}),
+    ).rejects.toThrow(/only supports local \.svg files/);
+  });
+});
