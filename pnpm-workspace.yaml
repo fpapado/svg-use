@@ -2,8 +2,8 @@ packages:
   - packages/*
   - examples/*
 
-# Builds of dependencies must be reviewed and allowed explicitly
-strictDepBuilds: true
+# Dependencies that may run build scripts. Unlisted builds fail the install
+# (strictDepBuilds is on by default).
 allowBuilds:
   "@swc/core": true
   esbuild: true
