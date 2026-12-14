@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc -b && vite build",
-    "check-types": "tsc --noEmit",
+    "check-types": "tsc -b",
     "dev": "vite",
     "dev:based": "vite --base=/vite-react",
     "preview": "vite preview",
@@ -20,8 +20,9 @@
   "devDependencies": {
     "@svg-use/vite": "workspace:^",
     "@types/node": "catalog:dev",
-    "@types/react": "^19.0.12",
-    "@types/react-dom": "^19.0.4",
+    "@types/react": "catalog:dev",
+    "@types/react-dom": "catalog:dev",
+    "@typescript/native": "catalog:dev",
     "@vitejs/plugin-react": "5.1.0",
     "typescript": "catalog:dev",
     "vite": "catalog:dev",

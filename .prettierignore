@@ -3,10 +3,10 @@ pnpm-lock.yaml
 # Handled by prettier-package-json
 package.json
 
-# Prevents conflicts with tshy's formatting
-.tshy/
-.tshy-build/
-
 # auto-generated
 examples/shared-library/src/icons
 examples/shared-library/src/index.ts
+
+# Prettier cannot parse import attributes in ambient module declarations
+# (TypeScript 7.1+) yet
+**/client-import-attributes.d.ts

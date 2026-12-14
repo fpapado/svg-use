@@ -81,6 +81,58 @@ import { createThemedExternalSvg } from '@svg-use/react';
 export const Arrow = createThemedExternalSvg({ url, id });
 ```
 
+### Optional: Use import attributes
+
+Instead of a query, you can opt into svg-use with
+[import attributes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import/with).
+`with { type: 'svg-use' }` is equivalent to `?svgUse`, and
+`with { type: 'svg-use', theme: 'none' }` is equivalent to `?svgUse&noTheme`:
+
+```tsx
+import { Component as Arrow } from './arrow.svg' with { type: 'svg-use' };
+import { Component as ArrowNoTheme } from './arrow.svg' with {
+  type: 'svg-use',
+  theme: 'none',
+};
+
+// Dynamic imports work too
+const loadArrow = () => import('./arrow.svg', { with: { type: 'svg-use' } });
+```
+
+Any other value for `theme` fails the build. Imports of SVGs without the
+attributes (or the query) are left to your other plugins and loaders.
+
+#### Requirements
+
+- **Rollup 4.0.0** or later, which passes import attributes to plugins. This
+  matches the plugin's peer dependency.
+- **Rolldown** (tested with 1.4.0) only passes import attributes to plugins with
+  `experimental: { importAttributes: true }` in its config. Without it, imports
+  with svg-use attributes are not transformed. (Vite users do not need this;
+  `@svg-use/vite` handles the attributes itself.)
+- Within a single module, Rollup resolves each specifier once, so it cannot
+  import the same file with different attributes (Rollup warns with
+  `INCONSISTENT_IMPORT_ATTRIBUTES`). Import them from separate modules, or use
+  the query for one of them.
+- Any plugin that transforms your source before Rollup (such as a TypeScript or
+  Babel plugin) must keep the import attributes in its output.
+
+#### TypeScript
+
+Typing imports by their attributes requires **TypeScript 7.1** or later. Add the
+separate declarations next to the default ones, in `src/client.d.ts`:
+
+```ts
+/// <reference types="@svg-use/rollup/client-import-attributes" />
+```
+
+They are kept apart from `@svg-use/rollup/client`, because earlier versions of
+TypeScript cannot parse them. TypeScript also needs a `module` setting that
+supports import attributes, such as `esnext`, `nodenext` or `preserve`. If you
+use Prettier, add `**/client-import-attributes.d.ts` (or your own declarations
+with import attributes) to `.prettierignore`, since Prettier cannot parse them
+yet.
+
 ## Worked example
 
 [Consult examples/vite-react for a worked example](/examples/vite-react/) (vite

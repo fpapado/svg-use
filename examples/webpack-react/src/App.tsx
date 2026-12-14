@@ -13,7 +13,11 @@ import {
   url,
   viewBox,
 } from './assets/arrow.svg?svgUse';
-import { Component as UnthemedArrowSvg } from './assets/arrow.svg?svgUse&noTheme';
+// Import attributes are equivalent to the query; see the README
+import { Component as UnthemedArrowSvg } from './assets/arrow.svg' with {
+  type: 'svg-use',
+  theme: 'none',
+};
 
 const LocalArrowSvg = createThemedExternalSvg({
   id: id,

@@ -32,6 +32,17 @@ import { Component as Arrow } from './icon.svg?svgUse';
 return <Arrow color="red" />;
 ```
 
+Or, with
+[import attributes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import/with)
+(see the [webpack](./packages/webpack/README.md#optional-use-import-attributes),
+[rollup](./packages/rollup/README.md#optional-use-import-attributes) and
+[vite](./packages/vite/README.md#optional-use-import-attributes) docs for the
+minimum versions, and TypeScript 7.1+ for types):
+
+```tsx
+import { Component as Arrow } from './icon.svg' with { type: 'svg-use' };
+```
+
 You get a component with a performant output, that does not inline the SVG
 itself. This avoids duplication in a document, and keeps the SVG size out of
 your JS bundles:

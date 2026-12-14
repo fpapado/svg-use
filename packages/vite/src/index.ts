@@ -2,6 +2,7 @@ import type { PluginOption, Plugin } from 'vite';
 import svgUseRollup, { type PluginOptions } from '@svg-use/rollup';
 import path from 'node:path/posix';
 import stream from 'node:stream';
+import { rewriteImportAttributes } from './rewriteImportAttributes.js';
 
 export type { PluginOptions } from '@svg-use/rollup';
 
@@ -70,9 +71,28 @@ function svgUseDevPlugin(userOptions?: PluginOptions): Plugin {
   };
 }
 
+/**
+ * Rewrites svg-use import attributes to the equivalent query (e.g.
+ * `with { type: 'svg-use' }` to `?svgUse`), because Vite does not reliably pass
+ * import attributes to plugins: not at all in dev, only for dynamic imports in
+ * Vite 6 builds, and not at all in Rolldown-based (Vite 8) builds.
+ *
+ * It has no `enforce`, so that it runs after Vite has transformed TS and JSX to
+ * JS, but before Vite's import analysis and module graph.
+ */
+function svgUseImportAttributesPlugin(): Plugin {
+  return {
+    name: 'svg-use-import-attributes',
+    transform(code, id) {
+      return rewriteImportAttributes(code, id);
+    },
+  };
+}
+
 function svgUsePlugin(userOptions?: PluginOptions): PluginOption {
   return [
     svgUseDevPlugin(userOptions),
+    svgUseImportAttributesPlugin(),
     {
       // Run before Vite's default plugins, which handle SVG files in a different way
       enforce: 'pre',

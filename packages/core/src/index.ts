@@ -40,3 +40,9 @@ export {
   xastMakeThemeable,
 } from './theme/makeThemeable.js';
 export { svgoMakeThemeable } from './theme/svgoMakeThemeable.js';
+export {
+  type SvgUseImportAttributes,
+  importAttributeType,
+  importAttributeNoTheme,
+  parseImportAttributes,
+} from './importAttributes.js';

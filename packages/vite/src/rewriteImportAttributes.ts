@@ -1,0 +1,163 @@
+import { init, parse } from 'es-module-lexer';
+import MagicString from 'magic-string';
+import { importAttributeType, parseImportAttributes } from '@svg-use/core';
+import { queryForImportAttributes } from '@svg-use/rollup';
+
+/**
+ * Matches the options argument of a dynamic import, when it is a plain object
+ * literal with only a `with` key, such as `{ with: { type: 'svg-use' } }`.
+ * Captures the body of the `with` object.
+ */
+const DYNAMIC_IMPORT_OPTIONS =
+  /^\s*,\s*\{\s*(?:with|["']with["'])\s*:\s*\{([^{}]*)\}\s*,?\s*\}\s*,?\s*$/;
+
+/** Matches `key: 'value'` pairs, with quoted or unquoted keys. */
+const ATTRIBUTE_ENTRY =
+  /(?:([A-Za-z_$][\w$]*)|"([^"]*)"|'([^']*)')\s*:\s*(?:"([^"]*)"|'([^']*)')/g;
+
+function parseDynamicImportAttributes(
+  optionsSource: string,
+): Record<string, string> | null {
+  const match = DYNAMIC_IMPORT_OPTIONS.exec(optionsSource);
+  if (match === null) {
+    return null;
+  }
+
+  const attributes: Record<string, string> = {};
+  for (const entry of match[1].matchAll(ATTRIBUTE_ENTRY)) {
+    const key = entry[1] ?? entry[2] ?? entry[3];
+    attributes[key] = entry[4] ?? entry[5];
+  }
+  return attributes;
+}
+
+/**
+ * Vite's dev server does not pass import attributes to `resolveId`, and serves
+ * them to the browser as-is (which rejects unknown `type` values). This
+ * rewrites imports of SVGs with svg-use import attributes to the equivalent
+ * `?svgUse` query, and removes the attributes.
+ *
+ * `import { Component } from './icon.svg' with { type: 'svg-use' }` becomes
+ * `import { Component } from './icon.svg?svgUse'`, and
+ * `import('./icon.svg', { with: { type: 'svg-use' } })` becomes
+ * `import('./icon.svg?svgUse')`.
+ *
+ * It also runs in builds, because Vite 6 builds only pass attributes for
+ * dynamic imports, and Rolldown-based (Vite 8) builds only pass them with
+ * `experimental.importAttributes`.
+ *
+ * Once Vite passes import attributes to `resolveId` everywhere, this rewrite
+ * can be dropped in favour of `@svg-use/rollup`'s `resolveId` handling. Keeping
+ * it is harmless, since both produce the same `?svgUse` ids.
+ * `viteImportAttributes.canary.spec.ts` fails when Vite's dev server changes
+ * this behaviour.
+ *
+ * @returns null if nothing was rewritten
+ */
+export async function rewriteImportAttributes(
+  code: string,
+  id: string,
+): Promise<{
+  code: string;
+  map: ReturnType<MagicString['generateMap']>;
+} | null> {
+  // Fast path, for the vast majority of modules
+  if (!code.includes(importAttributeType)) {
+    return null;
+  }
+
+  await init;
+
+  let imports;
+  try {
+    [imports] = parse(code, id);
+  } catch {
+    // Not valid JS (yet); let later plugins report errors
+    return null;
+  }
+
+  const s = new MagicString(code);
+  let changed = false;
+
+  for (const imp of imports) {
+    // Skip `import.meta`, and dynamic imports with non-literal specifiers
+    if (imp.n === undefined || imp.d === -2) {
+      continue;
+    }
+
+    const isDynamic = imp.d > -1;
+
+    let attributes: Record<string, string> | null;
+    // The span that holds the attributes, which is removed
+    let attributesStart: number;
+    let attributesEnd: number;
+
+    if (isDynamic) {
+      if (imp.a === -1) {
+        continue;
+      }
+      // imp.s..imp.e is the specifier, including its quotes; the options run
+      // until the closing parenthesis, at imp.se - 1
+      attributesStart = imp.e;
+      attributesEnd = imp.se - 1;
+      attributes = parseDynamicImportAttributes(
+        code.slice(attributesStart, attributesEnd),
+      );
+    } else {
+      if (imp.at === null) {
+        continue;
+      }
+      // imp.s..imp.e is the specifier, excluding its quotes
+      attributesStart = imp.e + 1;
+      attributesEnd = imp.se;
+      attributes = Object.fromEntries(imp.at);
+    }
+
+    if (attributes === null) {
+      if (code.slice(imp.e, imp.se).includes(importAttributeType)) {
+        throw new Error(
+          `[svg-use] Could not read the import attributes of the dynamic import of "${imp.n}" in ${id}. Use a literal object, such as \`import("./icon.svg", { with: { type: "${importAttributeType}" } })\`.`,
+        );
+      }
+      continue;
+    }
+
+    const parsed = parseImportAttributes(attributes);
+
+    if (parsed.type === 'failure') {
+      throw new Error(
+        `[svg-use] ${parsed.error} (importing "${imp.n}" in ${id})`,
+      );
+    }
+
+    if (parsed.data === null) {
+      continue;
+    }
+
+    const [specifierPath] = imp.n.split('?');
+    if (!specifierPath.endsWith('.svg')) {
+      throw new Error(
+        `[svg-use] The "${importAttributeType}" import attribute only supports .svg files, but got "${imp.n}" in ${id}.`,
+      );
+    }
+
+    const newSpecifier = specifierPath + queryForImportAttributes(parsed.data);
+
+    s.overwrite(
+      imp.s,
+      imp.e,
+      isDynamic ? JSON.stringify(newSpecifier) : newSpecifier,
+    );
+    s.remove(attributesStart, attributesEnd);
+    changed = true;
+  }
+
+  if (!changed) {
+    return null;
+  }
+
+  return {
+    code: s.toString(),
+    map: s.generateMap({ hires: 'boundary', source: id }),
+  };
+}
