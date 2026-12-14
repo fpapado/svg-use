@@ -9,10 +9,9 @@ allowBuilds:
   esbuild: true
 
 # Strict node_modules: packages can only resolve their declared dependencies.
-# No hoisting into the root node_modules, nor into the hidden .pnpm/node_modules.
+# Nothing is hoisted into the root node_modules by default (publicHoistPattern);
+# this also disables hoisting into the hidden .pnpm/node_modules.
 hoist: false
-publicHoistPattern: []
-shamefullyHoist: false
 
 # Link dependencies from a shared, global virtual store, instead of a
 # per-project node_modules/.pnpm
