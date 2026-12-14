@@ -1,9 +1,38 @@
 packages:
   - packages/*
   - examples/*
-onlyBuiltDependencies:
-  - "@swc/core"
-  - esbuild
+
+# Builds of dependencies must be reviewed and allowed explicitly
+strictDepBuilds: true
+allowBuilds:
+  "@swc/core": true
+  esbuild: true
+
+# Strict node_modules: packages can only resolve their declared dependencies.
+# No hoisting into the root node_modules, nor into the hidden .pnpm/node_modules.
+hoist: false
+publicHoistPattern: []
+shamefullyHoist: false
+
+# Link dependencies from a shared, global virtual store, instead of a
+# per-project node_modules/.pnpm
+virtualStoreType: global
+
+verifyDepsBeforeRun: prompt
+
+packageExtensions:
+  # jest-dom's `/vitest` types augment the "vitest" module, but it does not
+  # declare vitest as a (peer) dependency. Without hoisting, it cannot resolve it.
+  "@testing-library/jest-dom":
+    peerDependencies:
+      vitest: "*"
+    peerDependenciesMeta:
+      vitest:
+        optional: true
+
+requiredScripts:
+  - build
+  - check-types
 
 catalogs:
   dev:
