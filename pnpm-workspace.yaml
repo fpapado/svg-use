@@ -18,7 +18,7 @@ shamefullyHoist: false
 # per-project node_modules/.pnpm
 virtualStoreType: global
 
-verifyDepsBeforeRun: prompt
+verifyDepsBeforeRun: install
 
 packageExtensions:
   # jest-dom's `/vitest` types augment the "vitest" module, but it does not
