@@ -27,20 +27,21 @@ And a JS file like this, plus one of the bundler integrations
 [vite](./packages/vite)):
 
 ```tsx
-import { Component as Arrow } from './icon.svg?svgUse';
+import { Component as Arrow } from './icon.svg' with { type: 'svg-use' };
 
 return <Arrow color="red" />;
 ```
 
-Or, with
+This uses
 [import attributes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import/with)
-(see the [webpack](./packages/webpack/README.md#optional-use-import-attributes),
-[rollup](./packages/rollup/README.md#optional-use-import-attributes) and
-[vite](./packages/vite/README.md#optional-use-import-attributes) docs for the
-minimum versions, and TypeScript 7.1+ for types):
+(see the [webpack](./packages/webpack/README.md#requirements),
+[rollup](./packages/rollup/README.md#requirements) and
+[vite](./packages/vite/README.md#requirements) docs for the minimum versions,
+and TypeScript 7.1+ for types). For older toolchains, a query works as a
+fallback:
 
 ```tsx
-import { Component as Arrow } from './icon.svg' with { type: 'svg-use' };
+import { Component as Arrow } from './icon.svg?svgUse';
 ```
 
 You get a component with a performant output, that does not inline the SVG
@@ -170,7 +171,7 @@ In JS, developers would consume this structure like this:
 
 ```tsx
 // Using a colocated SVG
-import { Component as Arrow } from './arrow.svg?svgUse';
+import { Component as Arrow } from './arrow.svg' with { type: 'svg-use' };
 
 // Using an external library; the caller is none the wiser that `use` is used under the hood
 import { ArrowRight } from 'my-shared-library';
@@ -258,7 +259,11 @@ Assuming the default configuration and a given bundler plugin.
 When you write this:
 
 ```tsx
-import { href, id, Component as ArrowIcon } from './arrow.svg?svgUse';
+import {
+  href,
+  id,
+  Component as ArrowIcon,
+} from './arrow.svg' with { type: 'svg-use' };
 
 const MyComponent = () => {
   return (

@@ -59,34 +59,10 @@ In `client.d.ts`:
 
 ### Use it in your components
 
-```tsx
-import { Component as Arrow } from './arrow.svg?svgUse';
-import { Component as ArrowNoTheme } from './arrow.svg?svgUse&noTheme';
-
-const MyComponent = () => (
-  <div>
-    <Arrow color="currentColor" />
-    <ArrowNoTheme />
-  </div>
-);
-```
-
-You can also create your own SVG `use[href]` wrappers, using the other named
-exports. This is how the default Component factory works under the hood:
-
-```tsx
-import { url, id } from './arrow.svg?svgUse';
-import { createThemedExternalSvg } from '@svg-use/react';
-
-export const Arrow = createThemedExternalSvg({ url, id });
-```
-
-### Optional: Use import attributes
-
-Instead of a query, you can opt into svg-use with
-[import attributes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import/with).
-`with { type: 'svg-use' }` is equivalent to `?svgUse`, and
-`with { type: 'svg-use', theme: 'none' }` is equivalent to `?svgUse&noTheme`:
+Opt an SVG import into svg-use with the `type: 'svg-use'`
+[import attribute](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import/with).
+Add `theme: 'none'` to skip the theme substitutions, for example for SVGs with
+multiple colours, such as country flags:
 
 ```tsx
 import { Component as Arrow } from './arrow.svg' with { type: 'svg-use' };
@@ -95,12 +71,30 @@ import { Component as ArrowNoTheme } from './arrow.svg' with {
   theme: 'none',
 };
 
+const MyComponent = () => (
+  <div>
+    <Arrow color="currentColor" />
+    <ArrowNoTheme />
+  </div>
+);
+
 // Dynamic imports work too
 const loadArrow = () => import('./arrow.svg', { with: { type: 'svg-use' } });
 ```
 
 Any other value for `theme` fails the build. Imports of SVGs without the
-attributes (or the query) are left to your other plugins and loaders.
+attributes (or the [fallback query](#fallback-the-svguse-query)) are left to
+your other plugins and loaders.
+
+You can also create your own SVG `use[href]` wrappers, using the other named
+exports. This is how the default Component factory works under the hood:
+
+```tsx
+import { url, id } from './arrow.svg' with { type: 'svg-use' };
+import { createThemedExternalSvg } from '@svg-use/react';
+
+export const Arrow = createThemedExternalSvg({ url, id });
+```
 
 #### Requirements
 
@@ -113,7 +107,7 @@ attributes (or the query) are left to your other plugins and loaders.
 - Within a single module, Rollup resolves each specifier once, so it cannot
   import the same file with different attributes (Rollup warns with
   `INCONSISTENT_IMPORT_ATTRIBUTES`). Import them from separate modules, or use
-  the query for one of them.
+  the [fallback query](#fallback-the-svguse-query) for one of them.
 - Any plugin that transforms your source before Rollup (such as a TypeScript or
   Babel plugin) must keep the import attributes in its output.
 
@@ -123,6 +117,7 @@ Typing imports by their attributes requires **TypeScript 7.1** or later. Add the
 separate declarations next to the default ones, in `src/client.d.ts`:
 
 ```ts
+/// <reference types="@svg-use/rollup/client" />
 /// <reference types="@svg-use/rollup/client-import-attributes" />
 ```
 
@@ -132,6 +127,21 @@ supports import attributes, such as `esnext`, `nodenext` or `preserve`. If you
 use Prettier, add `**/client-import-attributes.d.ts` (or your own declarations
 with import attributes) to `.prettierignore`, since Prettier cannot parse them
 yet.
+
+### Fallback: the `?svgUse` query
+
+If your toolchain does not support import attributes yet (see the
+[requirements](#requirements), and TypeScript before 7.1), use a query instead.
+`?svgUse` is equivalent to `with { type: 'svg-use' }`, and `?svgUse&noTheme` to
+`with { type: 'svg-use', theme: 'none' }`:
+
+```tsx
+import { Component as Arrow } from './arrow.svg?svgUse';
+import { Component as ArrowNoTheme } from './arrow.svg?svgUse&noTheme';
+```
+
+The types for the query come from `@svg-use/rollup/client`, and work with any
+version of TypeScript.
 
 ## Worked example
 

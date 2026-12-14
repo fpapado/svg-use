@@ -6,45 +6,54 @@ import { queryForImportAttributes } from '@svg-use/rollup';
 /**
  * Matches the options argument of a dynamic import, when it is a plain object
  * literal with only a `with` key, such as `{ with: { type: 'svg-use' } }`.
- * Captures the body of the `with` object.
+ * Captures the body of the `with` object as `body`.
  */
 const DYNAMIC_IMPORT_OPTIONS =
-  /^\s*,\s*\{\s*(?:with|["']with["'])\s*:\s*\{([^{}]*)\}\s*,?\s*\}\s*,?\s*$/;
+  /^\s*,\s*\{\s*(?:with|["']with["'])\s*:\s*\{(?<body>[^{}]*)\}\s*,?\s*\}\s*,?\s*$/;
 
 /** Matches `key: 'value'` pairs, with quoted or unquoted keys. */
 const ATTRIBUTE_ENTRY =
-  /(?:([A-Za-z_$][\w$]*)|"([^"]*)"|'([^']*)')\s*:\s*(?:"([^"]*)"|'([^']*)')/g;
+  /(?:(?<bareKey>[A-Za-z_$][\w$]*)|"(?<doubleQuotedKey>[^"]*)"|'(?<singleQuotedKey>[^']*)')\s*:\s*(?:"(?<doubleQuotedValue>[^"]*)"|'(?<singleQuotedValue>[^']*)')/g;
 
 function parseDynamicImportAttributes(
   optionsSource: string,
 ): Record<string, string> | null {
-  const match = DYNAMIC_IMPORT_OPTIONS.exec(optionsSource);
-  if (match === null) {
+  const body = DYNAMIC_IMPORT_OPTIONS.exec(optionsSource)?.groups?.body;
+  if (body === undefined) {
     return null;
   }
 
   const attributes: Record<string, string> = {};
-  for (const entry of match[1].matchAll(ATTRIBUTE_ENTRY)) {
-    const key = entry[1] ?? entry[2] ?? entry[3];
-    attributes[key] = entry[4] ?? entry[5];
+  for (const { groups } of body.matchAll(ATTRIBUTE_ENTRY)) {
+    const key =
+      groups!.bareKey ?? groups!.doubleQuotedKey ?? groups!.singleQuotedKey;
+    attributes[key] = groups!.doubleQuotedValue ?? groups!.singleQuotedValue;
   }
   return attributes;
 }
 
 /**
- * Vite's dev server does not pass import attributes to `resolveId`, and serves
- * them to the browser as-is (which rejects unknown `type` values). This
- * rewrites imports of SVGs with svg-use import attributes to the equivalent
- * `?svgUse` query, and removes the attributes.
+ * Vite does not pass import attributes of static imports to `resolveId`: its
+ * import analysis (`vite:import-analysis` in dev, `vite:build-import-analysis`
+ * in Vite 6/7 builds) removes static `with` clauses, and in dev resolves
+ * without attributes. Dynamic import attributes are served to the browser
+ * as-is in dev, which rejects unknown `type` values. This rewrites imports of
+ * SVGs with svg-use import attributes to the equivalent `?svgUse` query, and
+ * removes the attributes.
  *
  * `import { Component } from './icon.svg' with { type: 'svg-use' }` becomes
  * `import { Component } from './icon.svg?svgUse'`, and
  * `import('./icon.svg', { with: { type: 'svg-use' } })` becomes
  * `import('./icon.svg?svgUse')`.
  *
- * It also runs in builds, because Vite 6 builds only pass attributes for
+ * It also runs in builds, because Vite 6 and 7 builds only pass attributes for
  * dynamic imports, and Rolldown-based (Vite 8) builds only pass them with
  * `experimental.importAttributes`.
+ *
+ * Upstream: https://github.com/vitejs/vite/issues/14674 (plugins do not get
+ * import attributes for source files) and
+ * https://github.com/rolldown/rolldown/issues/11368 (attributes in Rolldown's
+ * bundled dev mode).
  *
  * Once Vite passes import attributes to `resolveId` everywhere, this rewrite
  * can be dropped in favour of `@svg-use/rollup`'s `resolveId` handling. Keeping
