@@ -1,6 +1,6 @@
 {
   "config": {
-    // line length is handled by prettier
+    // line length is handled by oxfmt
     "line-length": false,
   },
   "gitignore": true,
