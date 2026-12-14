@@ -56,7 +56,7 @@
     "typedoc-plugin-markdown": "4.11.0",
     "typedoc-plugin-mdn-links": "5.1.1",
     "typescript": "catalog:dev",
-    "vitest": "3.2.4"
+    "vitest": "4.1.11"
   },
   "keywords": [
     "loader",
