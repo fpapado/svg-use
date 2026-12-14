@@ -38,7 +38,9 @@ jobs:
         run: |
           yq eval '.catalogs.dev.react = "${{matrix.react}}"' -i pnpm-workspace.yaml
           yq eval '.catalogs.dev["react-dom"] = "${{matrix.react}}"' -i pnpm-workspace.yaml
-      - run: pnpm install
+      # Overriding the catalog makes it differ from the lockfile, which a
+      # frozen install refuses
+      - run: pnpm install --frozen-lockfile=${{ matrix.react == 'current' }}
         id: install
       # Build is required so that types from workspace packages will be
       # referenceable
