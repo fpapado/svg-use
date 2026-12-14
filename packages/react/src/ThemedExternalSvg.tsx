@@ -1,4 +1,10 @@
-import type { CSSProperties, SVGAttributes, JSX } from 'react';
+import type {
+  CSSProperties,
+  ForwardRefExoticComponent,
+  JSX,
+  RefAttributes,
+  SVGAttributes,
+} from 'react';
 import {
   createContext,
   forwardRef,
@@ -148,13 +154,27 @@ export const ThemedExternalSvg = forwardRef<SVGSVGElement, Props>(
 export type FactoryProps = { url: string; id: string; viewBox: string };
 
 /**
+ * The component returned by {@link createThemedExternalSvg}.
+ *
+ * Exported so that modules re-exporting such a component (e.g. generated icon
+ * modules in a shared library) have a portable, named type to infer.
+ */
+export type ThemedExternalSvgComponent = ForwardRefExoticComponent<
+  ThemeProps & SVGAttributes<SVGSVGElement> & RefAttributes<SVGSVGElement>
+>;
+
+/**
  * A component factory for a specific {@link ThemedExternalSvg}, which bakes in
  * its url, id and viewBox. Useful for module organisation, and as a target for
  * `@svg-use/core`'s `createJsModule` factory function.
  *
  * @category Primary exports
  */
-export const createThemedExternalSvg = ({ url, id, viewBox }: FactoryProps) =>
+export const createThemedExternalSvg = ({
+  url,
+  id,
+  viewBox,
+}: FactoryProps): ThemedExternalSvgComponent =>
   forwardRef<SVGSVGElement, ThemeProps & SVGAttributes<SVGSVGElement>>(
     (props, ref): JSX.Element => (
       <ThemedExternalSvg

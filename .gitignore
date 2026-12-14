@@ -129,8 +129,6 @@ dist
 .yarn/install-state.gz
 .pnp.*
 
-# tshy builds
-.tshy-build/
 dist/
 
 # playwright

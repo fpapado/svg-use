@@ -5,8 +5,9 @@
     "declaration": true,
     "declarationMap": true,
     "incremental": true,
+    "rootDir": "${configDir}/src",
     "outDir": "${configDir}/dist"
   },
   "include": ["${configDir}/src"],
-  "exclude": ["${configDir}/**/*.spec.ts", "${configDir}/**/test"]
+  "exclude": ["${configDir}/**/*.spec.*", "${configDir}/**/test"]
 }

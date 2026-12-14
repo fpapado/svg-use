@@ -7,9 +7,6 @@ export default defineProject({
         // allow builds to trigger tests (since the loader tests operate with
         // the JS files)
         '!**/dist/**',
-        // tshy modifies package.json while building, which causes to many
-        // reruns
-        '**/package.json',
       ],
     },
   },

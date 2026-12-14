@@ -8,20 +8,18 @@
   "type": "module",
   "exports": {
     ".": {
-      "import": {
-        "types": "./dist/esm/index.d.ts",
-        "default": "./dist/esm/index.js"
-      }
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
   },
-  "module": "./dist/esm/index.js",
+  "module": "./dist/index.js",
   "files": [
     "dist",
     "!dist/**/*.tsbuildinfo"
   ],
   "scripts": {
-    "build": "tsx generate-icon-modules.mts && tshy && cp src/icons/*.svg dist/esm/icons",
+    "build": "tsx generate-icon-modules.mts && tsc -p tsconfig.build.json && cp src/icons/*.svg dist/icons",
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
@@ -34,22 +32,13 @@
   "devDependencies": {
     "@svg-use/core": "workspace:^",
     "@types/node": "catalog:dev",
-    "@types/react": "19.0.12",
+    "@types/react": "catalog:dev",
+    "@typescript/native": "catalog:dev",
     "change-case": "5.4.4",
     "globby": "14.1.0",
     "react": "catalog:dev",
     "react-dom": "catalog:dev",
-    "tsx": "4.19.3",
-    "typescript": "catalog:dev"
+    "tsx": "4.19.3"
   },
-  "keywords": [],
-  "tshy": {
-    "dialects": [
-      "esm"
-    ],
-    "exports": {
-      ".": "./src/index.ts",
-      "./package.json": "./package.json"
-    }
-  }
+  "keywords": []
 }
