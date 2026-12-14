@@ -55,6 +55,14 @@
         "playwright",
         "mcr.microsoft.com/playwright"
       ]
+    },
+    {
+      // Keep the pnpm image in the Playwright Dockerfile in sync with the
+      // packageManager field. If it lags, pnpm still switches to the
+      // packageManager version, but downloads it on every build.
+      "groupName": "pnpm",
+      "matchDatasources": ["docker", "npm"],
+      "matchPackageNames": ["pnpm", "ghcr.io/pnpm/pnpm"]
     }
     // major versions are left ungrouped
   ],

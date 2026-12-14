@@ -40,15 +40,16 @@ the repository's `.nvmrc` file.
 
 We use [`pnpm`](https://pnpm.io/) for package management.
 
-We recommend that you
-[install `pnpm` via `corepack`, which is node's built-in way of managing package managers](https://pnpm.io/installation#using-corepack):
+[Install `pnpm`](https://pnpm.io/installation) in any of the ways it supports,
+for example with the standalone script:
 
 ```shell
-corepack enable
+curl -fsSL https://get.pnpm.io/install.sh | sh -
 ```
 
-This ensures that your `pnpm` version will be in sync with the one specified in
-the repository's `package.json` `packageManager` field.
+You do not need to match the repository's version exactly. pnpm reads the
+`packageManager` field in `package.json`, and switches to that version
+automatically ([`pmOnFail`](https://pnpm.io/settings/cli#pmonfail)).
 
 ### Step 3: Install and Run Tests
 

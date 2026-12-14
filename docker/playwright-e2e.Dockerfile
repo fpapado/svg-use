@@ -12,10 +12,16 @@ ENV PATH="$PNPM_HOME:$PATH"
 # Work like in a CI environment
 ENV CI=true
 
+# Add pnpm from the official image, as recommended in
+# https://pnpm.io/docker#adding-pnpm-to-your-own-image. Keep the version in sync
+# with package.json's packageManager field (pnpm switches to that version
+# otherwise).
+COPY --from=ghcr.io/pnpm/pnpm:12.29.0@sha256:c1e1c5314d3d41c540c138073b33094f482ebbff3e8b6f80e3ad62157664377c /opt/pnpm /opt/pnpm
+RUN for bin in pnpm pn pnpx pnx; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"; done
+
 COPY . /app
 WORKDIR /app
 
-RUN corepack enable
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install
 
 RUN pnpm --recursive build
