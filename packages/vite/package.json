@@ -25,9 +25,11 @@
       }
     },
     "./package.json": "./package.json",
-    "./client": "./client.d.ts"
+    "./client": "./client.d.ts",
+    "./client-import-attributes": "./client-import-attributes.d.ts"
   },
   "files": [
+    "client-import-attributes.d.ts",
     "client.d.ts",
     "dist/**/*",
     "!dist/**/*.tsbuildinfo"
@@ -43,14 +45,17 @@
     "lint:prettier": "pnpm prettier --check .",
     "lint:scripts": "eslint src --report-unused-disable-directives --no-warn-ignored --max-warnings 0",
     "prepublishOnly": "pnpm build && publint && attw --config-path ./.attw.json --pack",
-    "test": "vitest --pass-with-no-tests"
+    "test": "vitest"
   },
   "dependencies": {
-    "@svg-use/rollup": "workspace:^"
+    "@svg-use/core": "workspace:^",
+    "@svg-use/rollup": "workspace:^",
+    "es-module-lexer": "^2.0.0",
+    "magic-string": "^0.30.17"
   },
   "peerDependencies": {
     "@svg-use/react": "workspace:^",
-    "vite": "^6 || ^7"
+    "vite": "^6 || ^7 || ^8"
   },
   "peerDependenciesMeta": {
     "@svg-use/react": {

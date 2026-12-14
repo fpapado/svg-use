@@ -8,6 +8,7 @@ import {
   defaultGetSvgIdAttribute,
   getDefaultThemeSubstitutionFunction,
   defaultFallbackRootFill,
+  parseImportAttributes,
 } from '@svg-use/core';
 import path from 'node:path';
 import process from 'node:process';
@@ -49,6 +50,13 @@ type AdvancedOptions = {
 
 const splitQuery = (str: string) => str.split('?');
 
+/**
+ * The query that the import attributes are translated to, so that the rest of
+ * the pipeline (and other plugins, such as Vite's) only deal with module ids.
+ */
+export const queryForImportAttributes = ({ theme }: { theme: boolean }) =>
+  theme ? '?svgUse' : '?svgUse&noTheme';
+
 const isRelevant = (id: string) => {
   const [originalPath, query] = splitQuery(id);
   return originalPath.endsWith('.svg') && query?.split('&').includes('svgUse');
@@ -77,7 +85,47 @@ function svgUsePlugin(
 
   return {
     name: 'svg-use',
-    resolveId(source, importer) {
+    async resolveId(source, importer, resolveOptions) {
+      // `import ... from './icon.svg' with { type: 'svg-use' }`
+      const parsedAttributes = parseImportAttributes(
+        resolveOptions?.attributes,
+      );
+
+      if (parsedAttributes.type === 'failure') {
+        this.error(`${parsedAttributes.error} (importing "${source}")`);
+      }
+
+      if (parsedAttributes.data !== null) {
+        // Let other plugins and the default resolution handle aliases,
+        // packages etc., then mark the resolved id for svg-use.
+        const resolved = await this.resolve(source, importer, {
+          ...resolveOptions,
+          attributes: {},
+          skipSelf: true,
+        });
+
+        if (resolved === null) {
+          return null;
+        }
+
+        const [resolvedPath] = splitQuery(resolved.id);
+
+        if (resolved.external || !resolvedPath?.endsWith('.svg')) {
+          this.error(
+            `The "svg-use" import attribute only supports local .svg files, but "${source}" resolved to "${resolved.id}"${resolved.external ? ' (external)' : ''}.`,
+          );
+        }
+
+        return {
+          id: resolvedPath + queryForImportAttributes(parsedAttributes.data),
+          // The attributes are consumed here, and their meaning is carried by
+          // the query. Without this, bundlers that key modules by attributes
+          // (Rolldown's `experimental.importAttributes`, Rollup 5) would append
+          // them to the id, e.g. `?svgUse&attributes=...`.
+          attributes: {},
+        };
+      }
+
       if (!isRelevant(source)) {
         // other ids should be handled as usual
         return null;

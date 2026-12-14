@@ -316,12 +316,21 @@ importers:
 
   packages/vite:
     dependencies:
+      '@svg-use/core':
+        specifier: workspace:^
+        version: link:../core
       '@svg-use/react':
         specifier: workspace:^
         version: link:../react
       '@svg-use/rollup':
         specifier: workspace:^
         version: link:../rollup
+      es-module-lexer:
+        specifier: ^2.0.0
+        version: 2.0.0
+      magic-string:
+        specifier: ^0.30.17
+        version: 0.30.17
     devDependencies:
       '@types/node':
         specifier: catalog:dev

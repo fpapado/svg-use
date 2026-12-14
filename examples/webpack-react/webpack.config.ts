@@ -12,8 +12,18 @@ const swcOptions: Config = {
         runtime: 'automatic',
       },
     },
+    experimental: {
+      // swc removes import attributes by default, but webpack needs them to
+      // match the `with` rules below
+      keepImportAttributes: true,
+    },
   },
 };
+
+const svgUseOptions = {
+  // Customise to your heart's content
+  svgAssetFilename: 'svgAssets/[name]-[contenthash].[ext]',
+} satisfies SvgUseOptions;
 
 const config: Configuration = {
   mode: 'development',
@@ -29,6 +39,30 @@ const config: Configuration = {
   plugins: [new HTMLWebpackPlugin(), new MiniCssExtractPlugin()],
   module: {
     rules: [
+      {
+        // Match imports with svg-use import attributes, such as
+        // `import { Component } from './arrow.svg' with { type: 'svg-use' }`.
+        // Equivalent to the `?svgUse` rule below. Requires webpack 5.92.0+.
+        test: /\.svg$/i,
+        with: { type: 'svg-use' },
+        oneOf: [
+          {
+            // `with { type: 'svg-use', theme: 'none' }`
+            with: { theme: 'none' },
+            type: 'javascript/auto',
+            use: [
+              {
+                loader: '@svg-use/webpack',
+                options: { ...svgUseOptions, getThemeSubstitutions: null },
+              },
+            ],
+          },
+          {
+            type: 'javascript/auto',
+            use: [{ loader: '@svg-use/webpack', options: svgUseOptions }],
+          },
+        ],
+      },
       {
         // Match assets such as `arrow.svg?svgUse`, making them compatible with
         // `svg > use[href]`. Emit a transformed SVG asset, and return a JS
