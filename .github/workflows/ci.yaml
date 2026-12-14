@@ -33,16 +33,13 @@ jobs:
       # node at the time of writing
       - run: npm install --global corepack
       - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+        id: install
+      # Install the older React on top of the locked dependencies. This updates
+      # the catalog entries and re-resolves only react and react-dom.
       - name: Set React version
         if: matrix.react != 'current'
-        run: |
-          yq eval '.catalogs.dev.react = "${{matrix.react}}"' -i pnpm-workspace.yaml
-          yq eval '.catalogs.dev["react-dom"] = "${{matrix.react}}"' -i pnpm-workspace.yaml
-      # Overriding the catalog makes it differ from the lockfile, which a
-      # frozen install refuses. --prefer-frozen-lockfile keeps every other
-      # locked version, and only re-resolves the overridden packages.
-      - run: pnpm install ${{ matrix.react == 'current' && '--frozen-lockfile' || '--no-frozen-lockfile --prefer-frozen-lockfile' }}
-        id: install
+        run: pnpm update --recursive react@${{ matrix.react }} react-dom@${{ matrix.react }}
       # Build is required so that types from workspace packages will be
       # referenceable
       - name: Build all
