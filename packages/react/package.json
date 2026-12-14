@@ -15,31 +15,21 @@
   "type": "module",
   "exports": {
     ".": {
-      "import": {
-        "types": "./dist/esm/index.d.ts",
-        "default": "./dist/esm/index.js"
-      },
-      "require": {
-        "types": "./dist/commonjs/index.d.ts",
-        "default": "./dist/commonjs/index.js"
-      }
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/commonjs/index.js",
-  "module": "./dist/esm/index.js",
   "files": [
     "dist/**/*",
-    "env.rollup.d.ts",
-    "env.webpack.d.ts",
     "!dist/**/*.tsbuildinfo"
   ],
   "scripts": {
     "api-docs": "typedoc && prettier api-docs --write",
     "api-docs:watch": "typedoc --watch",
     "build": "pnpm build:lib",
-    "build:lib": "tshy",
-    "build:lib:watch": "tshy --watch",
+    "build:lib": "tsc -p tsconfig.build.json --noCheck",
+    "build:lib:watch": "tsc --watch -p tsconfig.build.json",
     "check-types": "tsc --noEmit",
     "check-types:watch": "tsc --noEmit --watch",
     "dev": "npm-run-all --parallel build:lib:watch test",
@@ -49,7 +39,6 @@
     "prepublishOnly": "pnpm build && publint && attw --config-path ./.attw.json --pack",
     "test": "vitest"
   },
-  "types": "./dist/commonjs/index.d.ts",
   "peerDependencies": {
     "react": "^18 || ^19",
     "react-dom": "^18 || ^19"
@@ -57,7 +46,7 @@
   "devDependencies": {
     "@testing-library/jest-dom": "6.9.1",
     "@testing-library/react": "16.3.2",
-    "@types/react": "19.2.14",
+    "@types/react": "catalog:dev",
     "happy-dom": "20.8.9",
     "react": "catalog:dev",
     "react-dom": "catalog:dev"
@@ -70,15 +59,5 @@
     "svg",
     "vite",
     "webpack"
-  ],
-  "tshy": {
-    "exclude": [
-      "src/**/*.spec.*",
-      "src/**/test/"
-    ],
-    "exports": {
-      ".": "./src/index.ts",
-      "./package.json": "./package.json"
-    }
-  }
+  ]
 }

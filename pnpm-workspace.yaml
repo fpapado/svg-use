@@ -8,7 +8,13 @@ onlyBuiltDependencies:
 catalogs:
   dev:
     "@types/node": 24.10.4
-    typescript: 5.9.3
+    # TypeScript 7 (tsgo) ships no Strada-compatible JS API; tools that import
+    # "typescript" (typescript-eslint, typedoc) get the TS 6 API, while `tsc`
+    # comes from TS 7.
+    typescript: npm:@typescript/typescript6@6.0.2
+    "@typescript/native": npm:typescript@7.1.1-rc
     vite: 7.3.2
     react: 19.2.6
     react-dom: 19.2.6
+    "@types/react": 19.2.14
+    "@types/react-dom": 19.2.3
