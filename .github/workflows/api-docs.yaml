@@ -26,17 +26,11 @@ jobs:
           ref: ${{ github.event.pull_request.head.ref }}
           # Needed by EndBug/add-and-commit to push the generated docs
           persist-credentials: true
-      - name: Setup node
-        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+      # Installs the pnpm version from package.json's packageManager field and
+      # the Node.js version from .nvmrc, then runs pnpm install
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           node-version-file: ".nvmrc"
-      # Need to bootstrap corepack separately, because of a key rotation issue,
-      # and that issue not being fixed in the corepack version that ships with
-      # node at the time of writing
-      - run: npm install --global corepack
-      - run: corepack enable
-      - run: pnpm install
-        id: install
       - name: Build API docs
         run: pnpm api-docs
       - name: Add & Commit

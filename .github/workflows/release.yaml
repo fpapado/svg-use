@@ -33,12 +33,12 @@ jobs:
         with:
           node-version-file: ".nvmrc"
           registry-url: "https://registry.npmjs.org"
-      # Need to bootstrap corepack separately, because of a key rotation issue,
-      # and that issue not being fixed in the corepack version that ships with
-      # node at the time of writing
-      - run: npm install --global corepack
-      - run: corepack enable
-      - run: pnpm install
+      # Installs the pnpm version from package.json's packageManager field, then
+      # runs pnpm install. Node.js comes from actions/setup-node above, which
+      # also configures the npm registry for publishing.
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          node-version-file: false
       - name: Create Release Pull Request or Publish to npm
         id: changesets
         uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0

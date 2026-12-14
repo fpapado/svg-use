@@ -15,7 +15,8 @@ ENV CI=true
 COPY . /app
 WORKDIR /app
 
-RUN corepack enable
+# Install the pnpm version from package.json's packageManager field
+RUN npm install --global "$(node -p "require('./package.json').packageManager")"
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install
 
 RUN pnpm --recursive build

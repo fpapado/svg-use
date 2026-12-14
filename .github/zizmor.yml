@@ -1,5 +1,0 @@
-rules:
-  adhoc-packages:
-    # `npm install --global corepack` bootstraps a newer corepack than the one
-    # bundled with Node (see the comments in the workflows)
-    disable: true

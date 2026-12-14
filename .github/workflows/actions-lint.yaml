@@ -6,6 +6,10 @@ on:
     paths: [".github/**"]
   pull_request:
     paths: [".github/**"]
+  schedule:
+    # Weekly, so zizmor's online audits (e.g. newly vulnerable actions) run
+    # even when the workflows do not change
+    - cron: "17 6 * * 1"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -58,9 +62,9 @@ jobs:
           persist-credentials: false
       - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
-          # On main, upload SARIF so findings are tracked in the Security tab.
+          # On main and on schedule, upload SARIF so findings are tracked in the Security tab.
           # On PRs, print findings in the log and fail the job instead: in
           # SARIF mode the action never fails, GitHub only shows findings
           # whose lines are all in the diff, and fork PRs cannot upload.
-          advanced-security: ${{ github.event_name == 'push' }}
+          advanced-security: ${{ github.event_name != 'pull_request' }}
           version: 1.33.1
