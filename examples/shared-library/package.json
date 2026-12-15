@@ -1,11 +1,17 @@
 {
-  "private": "true",
   "name": "shared-library",
   "version": "1.0.2",
+  "private": "true",
   "description": "",
+  "keywords": [],
   "license": "MIT",
   "author": "Fotis Papadogeorgopoulos <fotis@fpapado.com> (https://fotis.xyz)",
+  "files": [
+    "dist",
+    "!dist/**/*.tsbuildinfo"
+  ],
   "type": "module",
+  "module": "./dist/index.js",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -13,21 +19,12 @@
     },
     "./package.json": "./package.json"
   },
-  "module": "./dist/index.js",
-  "files": [
-    "dist",
-    "!dist/**/*.tsbuildinfo"
-  ],
   "scripts": {
     "build": "tsx generate-icon-modules.mts && tsc -p tsconfig.build.json && cp src/icons/*.svg dist/icons",
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
     "@svg-use/react": "workspace:^"
-  },
-  "peerDependencies": {
-    "react": "^18 || ^19",
-    "react-dom": "^18 || ^19"
   },
   "devDependencies": {
     "@svg-use/core": "workspace:^",
@@ -40,5 +37,8 @@
     "react-dom": "catalog:dev",
     "tsx": "4.19.3"
   },
-  "keywords": []
+  "peerDependencies": {
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19"
+  }
 }

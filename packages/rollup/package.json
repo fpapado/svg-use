@@ -2,6 +2,15 @@
   "name": "@svg-use/rollup",
   "version": "1.1.0",
   "description": "Tools and bundler plugins for loading SVG images via use[href], for use in components.",
+  "keywords": [
+    "performance",
+    "plugin",
+    "rollup",
+    "svg"
+  ],
+  "bugs": {
+    "url": "https://github.com/fpapado/svg-use/issues"
+  },
   "license": "MIT",
   "author": "Fotis Papadogeorgopoulos <fotis@fpapado.com> (https://fotis.xyz)",
   "repository": {
@@ -9,9 +18,12 @@
     "url": "https://github.com/fpapado/svg-use.git",
     "directory": "packages/rollup"
   },
-  "bugs": {
-    "url": "https://github.com/fpapado/svg-use/issues"
-  },
+  "files": [
+    "client-import-attributes.d.ts",
+    "client.d.ts",
+    "dist/**/*",
+    "!dist/**/*.tsbuildinfo"
+  ],
   "type": "module",
   "exports": {
     ".": {
@@ -28,12 +40,6 @@
     "./client": "./client.d.ts",
     "./client-import-attributes": "./client-import-attributes.d.ts"
   },
-  "files": [
-    "client-import-attributes.d.ts",
-    "client.d.ts",
-    "dist/**/*",
-    "!dist/**/*.tsbuildinfo"
-  ],
   "scripts": {
     "build": "pnpm build:lib",
     "build:lib": "tsc -p tsconfig.build.json --noCheck",
@@ -48,6 +54,10 @@
     "@rollup/pluginutils": "^5.1.4",
     "@svg-use/core": "workspace:^"
   },
+  "devDependencies": {
+    "@types/node": "catalog:dev",
+    "rollup": "4.71.0"
+  },
   "peerDependencies": {
     "@svg-use/react": "workspace:^",
     "rollup": "^4"
@@ -56,15 +66,5 @@
     "@svg-use/react": {
       "optional": true
     }
-  },
-  "devDependencies": {
-    "@types/node": "catalog:dev",
-    "rollup": "4.71.0"
-  },
-  "keywords": [
-    "performance",
-    "plugin",
-    "rollup",
-    "svg"
-  ]
+  }
 }

@@ -2,6 +2,16 @@
   "name": "@svg-use/vite",
   "version": "1.1.1",
   "description": "Tools and bundler plugins for loading SVG images via use[href], for use in components.",
+  "keywords": [
+    "performance",
+    "plugin",
+    "svg",
+    "vite",
+    "vite-plugin"
+  ],
+  "bugs": {
+    "url": "https://github.com/fpapado/svg-use/issues"
+  },
   "license": "MIT",
   "author": "Fotis Papadogeorgopoulos <fotis@fpapado.com> (https://fotis.xyz)",
   "repository": {
@@ -9,9 +19,12 @@
     "url": "https://github.com/fpapado/svg-use.git",
     "directory": "packages/vite"
   },
-  "bugs": {
-    "url": "https://github.com/fpapado/svg-use/issues"
-  },
+  "files": [
+    "client-import-attributes.d.ts",
+    "client.d.ts",
+    "dist/**/*",
+    "!dist/**/*.tsbuildinfo"
+  ],
   "type": "module",
   "exports": {
     ".": {
@@ -28,12 +41,6 @@
     "./client": "./client.d.ts",
     "./client-import-attributes": "./client-import-attributes.d.ts"
   },
-  "files": [
-    "client-import-attributes.d.ts",
-    "client.d.ts",
-    "dist/**/*",
-    "!dist/**/*.tsbuildinfo"
-  ],
   "scripts": {
     "build": "pnpm build:lib",
     "build:lib": "tsc -p tsconfig.build.json --noCheck",
@@ -50,6 +57,10 @@
     "es-module-lexer": "^2.0.0",
     "magic-string": "^0.30.17"
   },
+  "devDependencies": {
+    "@types/node": "catalog:dev",
+    "vite": "catalog:dev"
+  },
   "peerDependencies": {
     "@svg-use/react": "workspace:^",
     "vite": "^6 || ^7 || ^8"
@@ -58,16 +69,5 @@
     "@svg-use/react": {
       "optional": true
     }
-  },
-  "devDependencies": {
-    "@types/node": "catalog:dev",
-    "vite": "catalog:dev"
-  },
-  "keywords": [
-    "performance",
-    "plugin",
-    "svg",
-    "vite",
-    "vite-plugin"
-  ]
+  }
 }

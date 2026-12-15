@@ -2,6 +2,15 @@
   "name": "@svg-use/core",
   "version": "1.0.0",
   "description": "Tools and bundler plugins for loading SVG images via use[href], for use in components.",
+  "keywords": [
+    "loader",
+    "performance",
+    "plugin",
+    "svg"
+  ],
+  "bugs": {
+    "url": "https://github.com/fpapado/svg-use/issues"
+  },
   "license": "MIT",
   "author": "Fotis Papadogeorgopoulos <fotis@fpapado.com> (https://fotis.xyz)",
   "repository": {
@@ -9,9 +18,10 @@
     "url": "https://github.com/fpapado/svg-use.git",
     "directory": "packages/core"
   },
-  "bugs": {
-    "url": "https://github.com/fpapado/svg-use/issues"
-  },
+  "files": [
+    "dist/**/*",
+    "!dist/**/*.tsbuildinfo"
+  ],
   "type": "module",
   "exports": {
     ".": {
@@ -30,10 +40,6 @@
     },
     "./package.json": "./package.json"
   },
-  "files": [
-    "dist/**/*",
-    "!dist/**/*.tsbuildinfo"
-  ],
   "scripts": {
     "api-docs": "typedoc && oxfmt api-docs",
     "build": "pnpm build:lib",
@@ -53,11 +59,5 @@
   "devDependencies": {
     "@types/node": "catalog:dev",
     "@types/xast": "2.0.4"
-  },
-  "keywords": [
-    "loader",
-    "performance",
-    "plugin",
-    "svg"
-  ]
+  }
 }

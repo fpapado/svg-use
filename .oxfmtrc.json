@@ -26,8 +26,6 @@
   "ignorePatterns": [
     ".claude",
     "pnpm-lock.yaml",
-    // Handled by prettier-package-json
-    "**/package.json",
     // auto-generated
     "examples/shared-library/src/icons",
     "examples/shared-library/src/index.ts",
