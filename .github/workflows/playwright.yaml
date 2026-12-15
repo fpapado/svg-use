@@ -34,7 +34,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Create SWC native binding cache directory
-        run: mkdir -p -m 700 "$SWC_NATIVE_BINDING_CACHE"
+        run: mkdir -m 700 "$SWC_NATIVE_BINDING_CACHE"
       # Installs the pnpm version from package.json's devEngines.packageManager
       # field and the Node.js version from .nvmrc, then runs pnpm install
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
