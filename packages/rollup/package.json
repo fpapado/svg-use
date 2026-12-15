@@ -51,7 +51,7 @@
     "test": "vitest"
   },
   "dependencies": {
-    "@rollup/pluginutils": "^5.1.4",
+    "@rollup/pluginutils": "^5.6.1",
     "@svg-use/core": "workspace:^"
   },
   "devDependencies": {

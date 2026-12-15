@@ -75,7 +75,7 @@ export async function rewriteImportAttributes(
     return null;
   }
 
-  await init;
+  await init();
 
   let imports;
   try {
@@ -90,11 +90,16 @@ export async function rewriteImportAttributes(
 
   for (const imp of imports) {
     // Skip `import.meta`, and dynamic imports with non-literal specifiers
-    if (imp.n === undefined || imp.d === -2) {
+    if (
+      imp.type === 'import-meta' ||
+      imp.specifier === undefined ||
+      (imp.type === 'dynamic' && imp.glob)
+    ) {
       continue;
     }
 
-    const isDynamic = imp.d > -1;
+    const specifier = imp.specifier;
+    const isDynamic = imp.type === 'dynamic';
 
     let attributes: Record<string, string> | null;
     // The span that holds the attributes, which is removed
@@ -102,30 +107,30 @@ export async function rewriteImportAttributes(
     let attributesEnd: number;
 
     if (isDynamic) {
-      if (imp.a === -1) {
+      if (imp.attributesStart === -1) {
         continue;
       }
-      // imp.s..imp.e is the specifier, including its quotes; the options run
-      // until the closing parenthesis, at imp.se - 1
-      attributesStart = imp.e;
-      attributesEnd = imp.se - 1;
+      // imp.start..imp.end is the specifier, including its quotes; the options
+      // run until the closing parenthesis, at imp.importEnd - 1
+      attributesStart = imp.end;
+      attributesEnd = imp.importEnd - 1;
       attributes = parseDynamicImportAttributes(
         code.slice(attributesStart, attributesEnd),
       );
     } else {
-      if (imp.at === null) {
+      if (imp.attributes === null) {
         continue;
       }
-      // imp.s..imp.e is the specifier, excluding its quotes
-      attributesStart = imp.e + 1;
-      attributesEnd = imp.se;
-      attributes = Object.fromEntries(imp.at);
+      // imp.start..imp.end is the specifier, excluding its quotes
+      attributesStart = imp.end + 1;
+      attributesEnd = imp.importEnd;
+      attributes = Object.fromEntries(imp.attributes);
     }
 
     if (attributes === null) {
-      if (code.slice(imp.e, imp.se).includes(importAttributeType)) {
+      if (code.slice(imp.end, imp.importEnd).includes(importAttributeType)) {
         throw new Error(
-          `[svg-use] Could not read the import attributes of the dynamic import of "${imp.n}" in ${id}. Use a literal object, such as \`import("./icon.svg", { with: { type: "${importAttributeType}" } })\`.`,
+          `[svg-use] Could not read the import attributes of the dynamic import of "${specifier}" in ${id}. Use a literal object, such as \`import("./icon.svg", { with: { type: "${importAttributeType}" } })\`.`,
         );
       }
       continue;
@@ -135,7 +140,7 @@ export async function rewriteImportAttributes(
 
     if (parsed.type === 'failure') {
       throw new Error(
-        `[svg-use] ${parsed.error} (importing "${imp.n}" in ${id})`,
+        `[svg-use] ${parsed.error} (importing "${specifier}" in ${id})`,
       );
     }
 
@@ -143,18 +148,18 @@ export async function rewriteImportAttributes(
       continue;
     }
 
-    const [specifierPath] = imp.n.split('?');
+    const [specifierPath] = specifier.split('?');
     if (!specifierPath.endsWith('.svg')) {
       throw new Error(
-        `[svg-use] The "${importAttributeType}" import attribute only supports .svg files, but got "${imp.n}" in ${id}.`,
+        `[svg-use] The "${importAttributeType}" import attribute only supports .svg files, but got "${specifier}" in ${id}.`,
       );
     }
 
     const newSpecifier = specifierPath + queryForImportAttributes(parsed.data);
 
     s.overwrite(
-      imp.s,
-      imp.e,
+      imp.start,
+      imp.end,
       isDynamic ? JSON.stringify(newSpecifier) : newSpecifier,
     );
     s.remove(attributesStart, attributesEnd);

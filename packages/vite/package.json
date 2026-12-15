@@ -54,8 +54,8 @@
   "dependencies": {
     "@svg-use/core": "workspace:^",
     "@svg-use/rollup": "workspace:^",
-    "es-module-lexer": "^2.0.0",
-    "magic-string": "^0.30.17"
+    "es-module-lexer": "^3.0.6",
+    "magic-string": "^1.4.5"
   },
   "devDependencies": {
     "@types/node": "catalog:dev",

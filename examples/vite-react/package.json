@@ -23,9 +23,9 @@
     "@types/react": "catalog:dev",
     "@types/react-dom": "catalog:dev",
     "@typescript/native": "catalog:dev",
-    "@vitejs/plugin-react": "5.1.0",
+    "@vitejs/plugin-react": "6.3.1",
     "typescript": "catalog:dev",
     "vite": "catalog:dev",
-    "vite-plugin-inspect": "11.3.3"
+    "vite-plugin-inspect": "12.1.0"
   }
 }

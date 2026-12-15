@@ -1,7 +1,11 @@
-import svgo, { type CustomPlugin, type PluginConfig } from 'svgo';
+import {
+  optimize,
+  type CustomPlugin,
+  type PluginConfig,
+  type XastRoot,
+} from 'svgo';
 
 import type { Result } from './result.js';
-import type { XastRoot } from 'svgo/lib/types.js';
 import { visit } from 'unist-util-visit';
 import { fromXml } from 'xast-util-from-xml';
 import type {
@@ -151,7 +155,7 @@ export function transformSvgForUseHref(
     fallbackRootFill,
   }: TransformOptions,
 ): Result<UseHrefInfo & { content: string }, string> {
-  const transformed = svgo.optimize(contents, {
+  const transformed = optimize(contents, {
     plugins: [
       // convert width/height in the root to viewBox. This ensures better scaling.
       // TODO: Keep our ears open, in case this causes issues for some users.

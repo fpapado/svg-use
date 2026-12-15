@@ -46,8 +46,8 @@
     "test": "vitest"
   },
   "devDependencies": {
-    "@testing-library/jest-dom": "6.9.1",
-    "@testing-library/react": "16.3.2",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
     "@types/react": "catalog:dev",
     "happy-dom": "21.0.4",
     "react": "catalog:dev",

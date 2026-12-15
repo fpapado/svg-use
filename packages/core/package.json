@@ -52,8 +52,8 @@
     "test": "vitest"
   },
   "dependencies": {
-    "svgo": "^3.3.2",
-    "unist-util-visit": "^5.0.0",
+    "svgo": "^4.1.0",
+    "unist-util-visit": "^5.2.0",
     "xast-util-from-xml": "^4.0.0"
   },
   "devDependencies": {

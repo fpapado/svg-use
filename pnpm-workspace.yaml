@@ -41,8 +41,8 @@ catalogs:
     # comes from TS 7.
     typescript: npm:@typescript/typescript6@6.0.2
     "@typescript/native": npm:typescript@7.1.1-rc
-    vite: 7.3.7
-    react: 19.2.6
-    react-dom: 19.2.6
-    "@types/react": 19.2.14
-    "@types/react-dom": 19.2.3
+    vite: 8.4.2
+    react: 19.3.1
+    react-dom: 19.3.1
+    "@types/react": 19.3.3
+    "@types/react-dom": 19.3.0

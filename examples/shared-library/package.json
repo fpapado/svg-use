@@ -32,10 +32,10 @@
     "@types/react": "catalog:dev",
     "@typescript/native": "catalog:dev",
     "change-case": "5.4.4",
-    "globby": "14.1.0",
+    "globby": "17.0.0",
     "react": "catalog:dev",
     "react-dom": "catalog:dev",
-    "tsx": "4.19.3"
+    "tsx": "4.23.16"
   },
   "peerDependencies": {
     "react": "^18 || ^19",

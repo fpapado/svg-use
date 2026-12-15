@@ -1,10 +1,19 @@
 import type { PluginOption, Plugin } from 'vite';
-import svgUseRollup, { type PluginOptions } from '@svg-use/rollup';
+import svgUseRollupPlugin, { type PluginOptions } from '@svg-use/rollup';
 import path from 'node:path/posix';
 import stream from 'node:stream';
 import { rewriteImportAttributes } from './rewriteImportAttributes.js';
 
 export type { PluginOptions } from '@svg-use/rollup';
+
+/**
+ * The Rollup plugin, typed as a Vite plugin. Vite 8 runs on Rolldown, whose
+ * plugin context lacks a few Rollup-only members (`cache`, `getWatchFiles`,
+ * `setAssetSource`). The Rollup plugin does not use them, so the plugin is
+ * compatible with Vite 6 to 8 at runtime, while its Rollup types are not.
+ */
+const svgUseRollup = (...args: Parameters<typeof svgUseRollupPlugin>): Plugin =>
+  svgUseRollupPlugin(...args) as Plugin;
 
 const DEV_PREFIX = '/@svg-use/';
 const devPrefixedId = (id: string, serverBase: string = '') =>

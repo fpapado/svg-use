@@ -23,22 +23,22 @@
   "devDependencies": {
     "@svg-use/react": "workspace:^1.1.0",
     "@svg-use/webpack": "workspace:^",
-    "@swc-node/register": "1.10.10",
-    "@swc/core": "^1.11.13",
+    "@swc-node/register": "1.12.1",
+    "@swc/core": "^1.16.30",
     "@types/node": "catalog:dev",
     "@types/react": "catalog:dev",
     "@types/react-dom": "catalog:dev",
     "@types/webpack": "^5.28.5",
     "@typescript/native": "catalog:dev",
-    "css-loader": "7.1.2",
-    "html-webpack-plugin": "5.6.3",
-    "mini-css-extract-plugin": "2.9.2",
-    "serve": "14.2.4",
-    "swc-loader": "^0.2.6",
+    "css-loader": "7.1.5",
+    "html-webpack-plugin": "5.6.8",
+    "mini-css-extract-plugin": "2.10.2",
+    "serve": "14.2.8",
+    "swc-loader": "^0.2.7",
     "ts-node": "10.9.2",
     "typescript": "catalog:dev",
-    "webpack": "5.98.0",
-    "webpack-cli": "6.0.1",
-    "webpack-dev-server": "5.2.1"
+    "webpack": "5.113.0",
+    "webpack-cli": "7.3.3",
+    "webpack-dev-server": "6.2.1"
   }
 }
