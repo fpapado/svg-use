@@ -14,7 +14,7 @@
     "noEmit": true,
     "incremental": true,
 
-    // These are better covered by typescript-eslint, with auto-fix
+    // These are better covered by oxlint (no-unused-vars), with auto-fix
     "noUnusedLocals": false,
     "noUnusedParameters": false,
 

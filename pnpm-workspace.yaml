@@ -37,7 +37,7 @@ catalogs:
   dev:
     "@types/node": 24.10.4
     # TypeScript 7 (tsgo) ships no Strada-compatible JS API; tools that import
-    # "typescript" (typescript-eslint, typedoc) get the TS 6 API, while `tsc`
+    # "typescript" (typedoc) get the TS 6 API, while `tsc`
     # comes from TS 7.
     typescript: npm:@typescript/typescript6@6.0.2
     "@typescript/native": npm:typescript@7.1.1-rc

@@ -1,4 +1,4 @@
 {
   "extends": "./tsconfig.base.json",
-  "include": ["eslint.config.mjs", "prettier.config.mjs", "vitest.config.ts"]
+  "include": ["vitest.config.ts"]
 }
