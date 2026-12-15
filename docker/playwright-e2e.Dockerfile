@@ -4,7 +4,7 @@
 # on them. Used primarily to update Linux snapshots (matching the GitHub Actions
 # runners) on other OSes and architectures. This matches what we do in
 # .github/worfklows/playwright.yaml, but locally.
-FROM node:24.24@sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624 AS base
+FROM node:26.15@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff AS base
 
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
@@ -14,8 +14,8 @@ ENV CI=true
 
 # Add pnpm from the official image, as recommended in
 # https://pnpm.io/docker#adding-pnpm-to-your-own-image. Keep the version in sync
-# with package.json's packageManager field (pnpm switches to that version
-# otherwise).
+# with package.json's devEngines.packageManager field (pnpm switches to that
+# version otherwise).
 COPY --from=ghcr.io/pnpm/pnpm:12.29.0@sha256:c1e1c5314d3d41c540c138073b33094f482ebbff3e8b6f80e3ad62157664377c /opt/pnpm /opt/pnpm
 RUN for bin in pnpm pn pnpx pnx; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"; done
 

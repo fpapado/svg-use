@@ -35,7 +35,7 @@ requiredScripts:
 
 catalogs:
   dev:
-    "@types/node": 24.10.4
+    "@types/node": 26.6.12
     # TypeScript 7 (tsgo) ships no Strada-compatible JS API; tools that import
     # "typescript" (typedoc) get the TS 6 API, while `tsc`
     # comes from TS 7.

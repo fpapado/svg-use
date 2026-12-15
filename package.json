@@ -67,11 +67,17 @@
     "vite",
     "webpack"
   ],
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0",
+      "onFail": "download"
+    }
+  },
   "lint-staged": {
     "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}": "oxlint --type-aware --fix",
     "!(.changeset)/*.md": "markdownlint-cli2 --fix",
     "*": "oxfmt --no-error-on-unmatched-pattern",
     "package.json": "prettier-package-json --write"
-  },
-  "packageManager": "pnpm@12.29.0"
+  }
 }
