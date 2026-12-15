@@ -1,7 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["eslint", "typescript", "oxc"],
-  "jsPlugins": ["eslint-plugin-tsdoc"],
   "categories": {
     "correctness": "error"
   },
@@ -9,12 +8,6 @@
     "typescript/prefer-promise-reject-errors": "error"
   },
   "overrides": [
-    {
-      "files": ["**/*.{ts,tsx,mts,cts}"],
-      "rules": {
-        "tsdoc/syntax": "error"
-      }
-    },
     {
       "files": ["**/*.spec.{ts,tsx,mts,cts}"],
       "plugins": ["vitest"],

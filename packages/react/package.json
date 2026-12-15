@@ -2,6 +2,18 @@
   "name": "@svg-use/react",
   "version": "1.1.0",
   "description": "Tools and bundler plugins for loading SVG images via use[href], for use in components.",
+  "keywords": [
+    "loader",
+    "performance",
+    "plugin",
+    "rollup",
+    "svg",
+    "vite",
+    "webpack"
+  ],
+  "bugs": {
+    "url": "https://github.com/fpapado/svg-use/issues"
+  },
   "license": "MIT",
   "author": "Fotis Papadogeorgopoulos <fotis@fpapado.com> (https://fotis.xyz)",
   "repository": {
@@ -9,9 +21,10 @@
     "url": "https://github.com/fpapado/svg-use.git",
     "directory": "packages/react"
   },
-  "bugs": {
-    "url": "https://github.com/fpapado/svg-use/issues"
-  },
+  "files": [
+    "dist/**/*",
+    "!dist/**/*.tsbuildinfo"
+  ],
   "type": "module",
   "exports": {
     ".": {
@@ -20,10 +33,6 @@
     },
     "./package.json": "./package.json"
   },
-  "files": [
-    "dist/**/*",
-    "!dist/**/*.tsbuildinfo"
-  ],
   "scripts": {
     "api-docs": "typedoc && oxfmt api-docs",
     "api-docs:watch": "typedoc --watch",
@@ -36,25 +45,16 @@
     "prepublishOnly": "pnpm build && publint && attw --config-path ./.attw.json --pack",
     "test": "vitest"
   },
-  "peerDependencies": {
-    "react": "^18 || ^19",
-    "react-dom": "^18 || ^19"
-  },
   "devDependencies": {
-    "@testing-library/jest-dom": "6.9.1",
-    "@testing-library/react": "16.3.2",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
     "@types/react": "catalog:dev",
     "happy-dom": "21.0.4",
     "react": "catalog:dev",
     "react-dom": "catalog:dev"
   },
-  "keywords": [
-    "loader",
-    "performance",
-    "plugin",
-    "rollup",
-    "svg",
-    "vite",
-    "webpack"
-  ]
+  "peerDependencies": {
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19"
+  }
 }

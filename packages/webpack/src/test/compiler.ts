@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/prefer-promise-reject-errors */
+/* oxlint-disable typescript/prefer-promise-reject-errors */
 import { createFsFromVolume, type IFs, Volume } from 'memfs';
 import path from 'node:path';
 import type { Compiler, RuleSetRule, Stats } from 'webpack';

@@ -2,6 +2,16 @@
   "name": "@svg-use/webpack",
   "version": "1.1.0",
   "description": "Tools and bundler plugins for loading SVG images via use[href], for use in components.",
+  "keywords": [
+    "loader",
+    "performance",
+    "plugin",
+    "svg",
+    "webpack"
+  ],
+  "bugs": {
+    "url": "https://github.com/fpapado/svg-use/issues"
+  },
   "license": "MIT",
   "author": "Fotis Papadogeorgopoulos <fotis@fpapado.com> (https://fotis.xyz)",
   "repository": {
@@ -9,9 +19,12 @@
     "url": "https://github.com/fpapado/svg-use.git",
     "directory": "packages/core"
   },
-  "bugs": {
-    "url": "https://github.com/fpapado/svg-use/issues"
-  },
+  "files": [
+    "client-import-attributes.d.ts",
+    "client.d.ts",
+    "dist/**/*",
+    "!dist/**/*.tsbuildinfo"
+  ],
   "type": "module",
   "exports": {
     ".": {
@@ -28,12 +41,6 @@
     "./client": "./client.d.ts",
     "./client-import-attributes": "./client-import-attributes.d.ts"
   },
-  "files": [
-    "client-import-attributes.d.ts",
-    "client.d.ts",
-    "dist/**/*",
-    "!dist/**/*.tsbuildinfo"
-  ],
   "scripts": {
     "build": "pnpm build:lib",
     "build:lib": "tsc -p tsconfig.build.json --noCheck",
@@ -48,6 +55,13 @@
     "@svg-use/core": "workspace:^",
     "loader-utils": "^3.3.1"
   },
+  "devDependencies": {
+    "@types/loader-utils": "3.0.0",
+    "@types/node": "catalog:dev",
+    "@types/webpack": "5.28.5",
+    "memfs": "4.80.1",
+    "webpack": "5.113.0"
+  },
   "peerDependencies": {
     "@svg-use/react": "workspace:^",
     "webpack": "^5"
@@ -56,19 +70,5 @@
     "@svg-use/react": {
       "optional": true
     }
-  },
-  "devDependencies": {
-    "@types/loader-utils": "2.0.6",
-    "@types/node": "catalog:dev",
-    "@types/webpack": "5.28.5",
-    "memfs": "4.57.2",
-    "webpack": "5.106.2"
-  },
-  "keywords": [
-    "loader",
-    "performance",
-    "plugin",
-    "svg",
-    "webpack"
-  ]
+  }
 }

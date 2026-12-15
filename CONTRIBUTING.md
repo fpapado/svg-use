@@ -48,8 +48,8 @@ curl -fsSL https://get.pnpm.io/install.sh | sh -
 ```
 
 You do not need to match the repository's version exactly. pnpm reads the
-`packageManager` field in `package.json`, and switches to that version
-automatically ([`pmOnFail`](https://pnpm.io/settings/cli#pmonfail)).
+`devEngines.packageManager` field in `package.json`, and switches to that
+version automatically (`"onFail": "download"`).
 
 ### Step 3: Install and Run Tests
 

@@ -26,8 +26,8 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
-      # Installs the pnpm version from package.json's packageManager field and
-      # the Node.js version from .nvmrc, then runs pnpm install
+      # Installs the pnpm version from package.json's devEngines.packageManager
+      # field and the Node.js version from .nvmrc, then runs pnpm install
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         id: install
         with:

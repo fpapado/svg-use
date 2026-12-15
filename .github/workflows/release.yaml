@@ -33,7 +33,7 @@ jobs:
         with:
           node-version-file: ".nvmrc"
           registry-url: "https://registry.npmjs.org"
-      # Installs the pnpm version from package.json's packageManager field, then
+      # Installs the pnpm version from package.json's devEngines.packageManager field, then
       # runs pnpm install. Node.js comes from actions/setup-node above, which
       # also configures the npm registry for publishing.
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0

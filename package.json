@@ -1,16 +1,25 @@
 {
-  "private": true,
   "name": "@svg-use/monorepo-root",
   "version": "0.1.0",
+  "private": true,
   "description": "Tools and bundler plugins for loading SVG images via use[href], for use in components.",
+  "keywords": [
+    "loader",
+    "performance",
+    "plugin",
+    "rollup",
+    "svg",
+    "vite",
+    "webpack"
+  ],
+  "bugs": {
+    "url": "https://github.com/fpapado/svg-use/issues"
+  },
   "license": "MIT",
   "author": "Fotis Papadogeorgopoulos <fotis@fpapado.com> (https://fotis.xyz)",
   "repository": {
     "type": "git",
     "url": "https://github.com/fpapado/svg-use.git"
-  },
-  "bugs": {
-    "url": "https://github.com/fpapado/svg-use/issues"
   },
   "type": "module",
   "scripts": {
@@ -35,43 +44,38 @@
     "test:e2e:update-snapshots": "pnpm test:e2e:update-local-snapshots && pnpm test:e2e:update-linux-snapshots"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "0.18.2",
+    "@arethetypeswrong/cli": "0.18.6",
     "@changesets/cli": "3.2.0",
-    "@playwright/test": "1.57.0",
+    "@playwright/test": "1.66.0",
+    "@types/node": "catalog:dev",
     "@typescript/native": "catalog:dev",
-    "@vitejs/plugin-react": "5.2.0",
-    "@vitest/coverage-v8": "4.1.11",
-    "eslint-plugin-tsdoc": "0.5.4",
+    "@vitejs/plugin-react": "6.3.1",
+    "@vitest/coverage-v8": "5.1.2",
     "husky": "9.1.7",
-    "lint-staged": "15.5.2",
-    "markdownlint-cli2": "0.20.0",
-    "npm-run-all2": "7.0.2",
+    "lint-staged": "17.7.0",
+    "markdownlint-cli2": "0.24.2",
+    "npm-run-all2": "9.1.0",
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
-    "prettier-package-json": "2.8.0",
-    "publint": "0.3.21",
-    "rimraf": "6.1.3",
-    "typedoc": "0.28.19",
-    "typedoc-plugin-markdown": "4.11.0",
+    "publint": "0.3.25",
+    "rimraf": "6.1.5",
+    "typedoc": "0.28.20",
+    "typedoc-plugin-markdown": "4.14.1",
     "typedoc-plugin-mdn-links": "5.1.1",
     "typescript": "catalog:dev",
-    "vitest": "4.1.11"
+    "vitest": "5.1.2"
   },
-  "keywords": [
-    "loader",
-    "performance",
-    "plugin",
-    "rollup",
-    "svg",
-    "vite",
-    "webpack"
-  ],
   "lint-staged": {
     "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}": "oxlint --type-aware --fix",
     "!(.changeset)/*.md": "markdownlint-cli2 --fix",
-    "*": "oxfmt --no-error-on-unmatched-pattern",
-    "package.json": "prettier-package-json --write"
+    "*": "oxfmt --no-error-on-unmatched-pattern"
   },
-  "packageManager": "pnpm@12.29.0"
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0",
+      "onFail": "download"
+    }
+  }
 }
