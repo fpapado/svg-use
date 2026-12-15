@@ -20,7 +20,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     container:
-      image: mcr.microsoft.com/playwright:v1.57.0-jammy@sha256:6aca677c27a967caf7673d108ac67ffaf8fed134f27e17b27a05464ca0ace831
+      image: mcr.microsoft.com/playwright:v1.66.0-jammy@sha256:41b22a30d6840075a1293dca2774c05b79d3fa3449459b3797c655e1c72f8904
+    env:
+      # @swc/core refuses to cache its native binding under $HOME
+      # (/github/home), which the container user does not own. /tmp is sticky,
+      # so a directory we own inside it passes swc's checks.
+      SWC_NATIVE_BINDING_CACHE: /tmp/swc-native-binding-cache
     outputs:
       reportArtifactUrl: ${{steps.upload-report-artifact.outputs.artifact-url}}
     steps:
@@ -28,6 +33,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Create SWC native binding cache directory
+        run: mkdir -p -m 700 "$SWC_NATIVE_BINDING_CACHE"
       # Installs the pnpm version from package.json's packageManager field and
       # the Node.js version from .nvmrc, then runs pnpm install
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
