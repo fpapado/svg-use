@@ -88,6 +88,7 @@ Then, refer to these links:
   bundler plugins
 - Refer to [@svg-use/react](./packages/react) for the default React wrapper
   component
+- Refer to [@svg-use/vue](./packages/vue) for the Vue wrapper component
 - Refer to [the examples directory](./examples/) for examples of usage with
   various bundlers and frameworks, as well as
   [thoughts about how to use this pattern in shared libraries](./examples/shared-library/)

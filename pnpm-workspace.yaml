@@ -46,3 +46,9 @@ catalogs:
     react-dom: 19.3.1
     "@types/react": 19.3.3
     "@types/react-dom": 19.3.0
+    vue: 3.5.47
+    "@vue/compiler-sfc": 3.5.47
+
+minimumReleaseAgeExclude:
+  - "@vue/language-core@3.4.2"
+  - vue-tsc@3.4.2

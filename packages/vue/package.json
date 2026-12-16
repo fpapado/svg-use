@@ -1,0 +1,59 @@
+{
+  "name": "@svg-use/vue",
+  "version": "0.0.0",
+  "description": "Tools and bundler plugins for loading SVG images via use[href], for use in components.",
+  "keywords": [
+    "loader",
+    "performance",
+    "plugin",
+    "rollup",
+    "svg",
+    "vite",
+    "vue",
+    "webpack"
+  ],
+  "bugs": {
+    "url": "https://github.com/fpapado/svg-use/issues"
+  },
+  "license": "MIT",
+  "author": "Fotis Papadogeorgopoulos <fotis@fpapado.com> (https://fotis.xyz)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fpapado/svg-use.git",
+    "directory": "packages/vue"
+  },
+  "files": [
+    "dist/**/*",
+    "!dist/**/*.tsbuildinfo"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "api-docs": "typedoc && oxfmt api-docs",
+    "api-docs:watch": "typedoc --watch",
+    "build": "pnpm build:lib",
+    "build:lib": "tsc -p tsconfig.build.json --noCheck",
+    "build:lib:watch": "tsc --watch -p tsconfig.build.json",
+    "check-types": "tsc --noEmit",
+    "check-types:watch": "tsc --noEmit --watch",
+    "dev": "npm-run-all --parallel build:lib:watch test",
+    "prepublishOnly": "pnpm build && publint && attw --config-path ./.attw.json --pack",
+    "test": "vitest"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/vue": "8.1.0",
+    "@vue/compiler-sfc": "catalog:dev",
+    "happy-dom": "21.0.4",
+    "vue": "catalog:dev"
+  },
+  "peerDependencies": {
+    "vue": "^3.3"
+  }
+}

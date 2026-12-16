@@ -1,0 +1,26 @@
+{
+  "name": "vite-vue",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vue-tsc -b && vite build",
+    "check-types": "vue-tsc -b",
+    "dev": "vite --port 5175 --strictPort",
+    "dev:based": "vite --port 5175 --strictPort --base=/vite-vue",
+    "preview": "vite preview --port 4175 --strictPort",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@svg-use/vue": "workspace:^",
+    "vue": "catalog:dev"
+  },
+  "devDependencies": {
+    "@svg-use/vite": "workspace:^",
+    "@types/node": "catalog:dev",
+    "@vitejs/plugin-vue": "6.1.1",
+    "typescript": "catalog:dev",
+    "vite": "catalog:dev",
+    "vue-tsc": "3.4.2"
+  }
+}

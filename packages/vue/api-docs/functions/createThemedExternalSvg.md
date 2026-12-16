@@ -1,0 +1,59 @@
+[**@svg-use/vue**](../README.md)
+
+---
+
+[@svg-use/vue](../README.md) / createThemedExternalSvg
+
+# Function: createThemedExternalSvg()
+
+> **createThemedExternalSvg**(`__namedParameters`):
+> `DefineComponent`\<`ExtractPropTypes`\<\{ `color`:
+> [`StringConstructor`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String);
+> `colorSecondary`:
+> [`StringConstructor`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String);
+> `colorTertiary`:
+> [`StringConstructor`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String);
+> \}\>, () => `VNode`\<`RendererNode`, `RendererElement`, \{\[`key`: `string`\]:
+> `any`; \}\>, \{ \}, \{ \}, \{ \}, `ComponentOptionsMixin`,
+> `ComponentOptionsMixin`, \{ \}, `string`, `PublicProps`,
+> `ToResolvedProps`\<`ExtractPropTypes`\<\{ `color`:
+> [`StringConstructor`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String);
+> `colorSecondary`:
+> [`StringConstructor`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String);
+> `colorTertiary`:
+> [`StringConstructor`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String);
+> \}\>, \{ \}\>, \{ \}, \{ \}, \{ \}, \{ \}, `string`,
+> `ComponentProvideOptions`, `true`, \{ \}, `any`\>
+
+Defined in: ThemedExternalSvg.ts:182
+
+A component factory for a specific
+[ThemedExternalSvg](../variables/ThemedExternalSvg.md), which bakes in its url,
+id and viewBox. Useful for module organisation, and as a target for
+`@svg-use/core`'s `createJsModule` factory function.
+
+## Parameters
+
+### \_\_namedParameters
+
+[`FactoryProps`](../type-aliases/FactoryProps.md)
+
+## Returns
+
+`DefineComponent`\<`ExtractPropTypes`\<\{ `color`:
+[`StringConstructor`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String);
+`colorSecondary`:
+[`StringConstructor`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String);
+`colorTertiary`:
+[`StringConstructor`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String);
+\}\>, () => `VNode`\<`RendererNode`, `RendererElement`, \{\[`key`: `string`\]:
+`any`; \}\>, \{ \}, \{ \}, \{ \}, `ComponentOptionsMixin`,
+`ComponentOptionsMixin`, \{ \}, `string`, `PublicProps`,
+`ToResolvedProps`\<`ExtractPropTypes`\<\{ `color`:
+[`StringConstructor`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String);
+`colorSecondary`:
+[`StringConstructor`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String);
+`colorTertiary`:
+[`StringConstructor`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String);
+\}\>, \{ \}\>, \{ \}, \{ \}, \{ \}, \{ \}, `string`, `ComponentProvideOptions`,
+`true`, \{ \}, `any`\>
