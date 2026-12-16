@@ -134,3 +134,8 @@ dist/
 # playwright
 playwright-report/
 .last-run.json
+
+# Claude Code local state (shared settings/skills in .claude/ can still be committed)
+.claude/worktrees/
+.claude/.cc-writes
+.claude/settings.local.json
