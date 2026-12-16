@@ -1,9 +1,15 @@
 import path from 'node:path';
 import { describe, test, expect } from 'vitest';
+import { version as webpackVersion } from 'webpack';
 
 import { compile, compileBundle, importAttributeRules } from './compiler.js';
 
 const svgFixturePath = '__fixtures__/arrow.svg';
+
+// `Rule.with`, for matching import attributes, is in webpack 5.92.0 and later.
+// The min-bundler CI job runs the rest of the tests on earlier versions.
+const [major = 0, minor = 0] = (webpackVersion ?? '').split('.').map(Number);
+const hasRuleWith = major > 5 || (major === 5 && minor >= 92);
 
 test('converts *.svg import into valid React component with svg[use], using defaults', async () => {
   const { stats, filesystem, outputPath } = await compile(svgFixturePath, {
@@ -121,7 +127,7 @@ describe('plugin options', () => {
 
 // TODO: Add a test that is even more integration-y, checking usage in a JS/TS file
 
-describe('import attributes', () => {
+describe.runIf(hasRuleWith)('import attributes', () => {
   test('matches rules by import attributes, including in the same module and dynamic imports', async () => {
     const { stats, filesystem, outputPath } = await compileBundle(
       '__fixtures__/attributes.js',
