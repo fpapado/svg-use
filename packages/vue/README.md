@@ -57,12 +57,24 @@ declare module '*?svgUse&noTheme' {
 }
 ```
 
+For imports with the `type: 'svg-use'` import attribute, TypeScript 7.1+ can
+declare `declare module '*.svg' with { type: 'svg-use' } { ... }`. vue-tsc runs
+on the TypeScript 6 API, which cannot parse that, so instead merge the same
+exports into `declare module '*.svg' { ... }`. TypeScript then also allows these
+named imports without the attribute.
+[examples/vite-vue](/examples/vite-vue/src/env.d.ts) does this.
+
 ### Use it in your components
 
 ```vue
 <script setup lang="ts">
 import { createThemedExternalSvg, ThemedExternalSvg } from '@svg-use/vue';
-import { Component as Arrow, id, url, viewBox } from './arrow.svg?svgUse';
+import {
+  Component as Arrow,
+  id,
+  url,
+  viewBox,
+} from './arrow.svg' with { type: 'svg-use' };
 
 // Or, with {url, id, viewBox} from any other source
 const MyIcon = createThemedExternalSvg({ url, id, viewBox });

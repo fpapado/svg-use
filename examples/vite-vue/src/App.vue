@@ -1,17 +1,24 @@
 <script setup lang="ts">
 import { createThemedExternalSvg, ThemedExternalSvg } from '@svg-use/vue';
 import {
+  AlertCircle,
+  AlertTriangle,
+  Archive,
+  ArrowRight,
+  Settings,
+  SettingsWithFillOptions,
+} from 'shared-vue-library';
+import {
   Component as ArrowSvg,
   id,
   url,
   viewBox,
-} from './assets/arrow.svg?svgUse';
-import { Component as UnthemedArrowSvg } from './assets/arrow.svg?svgUse&noTheme';
-import { Component as AlertCircle } from './assets/icons/alert-circle.svg?svgUse';
-import { Component as AlertTriangle } from './assets/icons/alert-triangle.svg?svgUse';
-import { Component as Archive } from './assets/icons/archive.svg?svgUse';
-import { Component as ArrowRight } from './assets/icons/arrow-right.svg?svgUse';
-import { Component as Settings } from './assets/icons/settings.svg?svgUse';
+} from './assets/arrow.svg' with { type: 'svg-use' };
+// `theme: 'none'` skips the theme substitutions
+import { Component as UnthemedArrowSvg } from './assets/arrow.svg' with {
+  type: 'svg-use',
+  theme: 'none',
+};
 
 const LocalArrowSvg = createThemedExternalSvg({ id, url, viewBox });
 </script>
@@ -35,6 +42,8 @@ const LocalArrowSvg = createThemedExternalSvg({ id, url, viewBox });
   <AlertTriangle />
   <Archive />
   <ArrowRight />
-  <p>Icon without fill (the plugin applies a fallback fill by default)</p>
+  <p>Icon without fill</p>
   <Settings color="slateblue" />
+  <p>Icon without fill but with forced fill</p>
+  <SettingsWithFillOptions color="slateblue" />
 </template>

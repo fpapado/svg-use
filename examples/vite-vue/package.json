@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@svg-use/vue": "workspace:^",
+    "shared-vue-library": "workspace:*",
     "vue": "catalog:dev"
   },
   "devDependencies": {

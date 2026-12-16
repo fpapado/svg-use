@@ -21,7 +21,8 @@
     ".claude",
     "**/__fixtures__",
     "**/*.d.ts",
-    "examples/shared-library",
+    "examples/shared-react-library",
+    "examples/shared-vue-library",
     "**/dist"
   ]
 }

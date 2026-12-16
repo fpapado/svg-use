@@ -6,7 +6,7 @@ import {
   ArrowRight,
   Settings,
   SettingsWithFillOptions,
-} from 'shared-library';
+} from 'shared-react-library';
 import {
   Component as ArrowSvg,
   id,

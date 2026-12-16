@@ -22,7 +22,10 @@ RUN for bin in pnpm pn pnpx pnx; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"
 COPY . /app
 WORKDIR /app
 
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install
+# No cache mount for the store: with a global virtual store (see
+# pnpm-workspace.yaml), node_modules link into the store, so it must be part of
+# the image for later steps to resolve dependencies.
+RUN pnpm install
 
 RUN pnpm --recursive build
 
