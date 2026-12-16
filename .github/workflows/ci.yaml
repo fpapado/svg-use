@@ -52,3 +52,56 @@ jobs:
       - name: Test
         if: steps.install.conclusion == 'success' && !cancelled()
         run: pnpm test
+
+  # The other jobs install the latest bundlers. This one installs the oldest
+  # version that each plugin supports, and runs that plugin's tests against it.
+  # A separate job (rather than a matrix entry of `checks`), so that the
+  # required "Checks (...)" status checks keep their names.
+  min-bundlers:
+    name: Min bundler (${{ matrix.package }} ${{ matrix.version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The package name is also the name of the bundler it depends on
+          - package: vite
+            version: 6.0.0
+          - package: vite
+            version: 7.0.0
+          - package: rollup
+            version: 4.0.0
+          # webpack before 5.61.0 uses md4 hashes, which need the legacy
+          # OpenSSL provider on Node.js 17 and later
+          - package: webpack
+            version: 5.0.0
+            node-options: --openssl-legacy-provider
+          # The first version with `Rule.with`, for import attributes
+          - package: webpack
+            version: 5.92.0
+    env:
+      PACKAGE: ${{ matrix.package }}
+      VERSION: ${{ matrix.version }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          node-version-file: ".nvmrc"
+          require-lockfile: true
+      # Replaces only this package's dev dependency, with the exact version from
+      # the matrix; the rest of the workspace (e.g. vitest's own Vite) keeps the
+      # locked versions, and pnpm's supply-chain checks still apply
+      - name: Install ${{ matrix.package }}@${{ matrix.version }}
+        run: pnpm --filter "@svg-use/$PACKAGE" add --save-dev "$PACKAGE@$VERSION" # zizmor: ignore[adhoc-packages]
+      - name: Show the installed version
+        run: pnpm --filter "@svg-use/$PACKAGE" list "$PACKAGE"
+      # The plugin and the workspace packages it depends on
+      - name: Build
+        run: pnpm --filter "@svg-use/$PACKAGE..." run build
+      - name: Test
+        env:
+          NODE_OPTIONS: ${{ matrix.node-options }}
+        run: pnpm vitest run --project "@svg-use/$PACKAGE"

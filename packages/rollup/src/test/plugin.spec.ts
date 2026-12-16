@@ -1,6 +1,7 @@
 import { test, expect, describe } from 'vitest';
 
 import { build } from './compiler.js';
+import path from 'node:path';
 import process from 'node:process';
 import type { OutputAsset, OutputChunk, RollupOutput } from 'rollup';
 
@@ -13,9 +14,20 @@ const svgFixturePathWithSuffix = `${svgFixturePath}?svgUse`;
 const findEntryChunk = (output: RollupOutput['output']) =>
   output.find((v) => v.type === 'chunk' && v.isEntry) as OutputChunk;
 
+// Asset hashes differ between Rollup versions (tested in the min-bundler CI job),
+// so snapshots of the JS chunks leave them out
+const withoutHashes = (code: string) =>
+  code.replace(/(assets\/arrow-)[\w-]{8}(\.svg)/g, '$1[hash]$2');
+
 const findAsset = (output: RollupOutput['output'], originalFileName: string) =>
   output.find(
-    (v) => v.type === 'asset' && v.originalFileName?.endsWith(originalFileName),
+    (v) =>
+      v.type === 'asset' &&
+      // `originalFileName` is missing in early Rollup 4 releases, which have
+      // the emitted `name` alone (tested in the min-bundler CI job)
+      (typeof v.originalFileName === 'string'
+        ? v.originalFileName.endsWith(originalFileName)
+        : v.name === path.basename(originalFileName)),
   ) as OutputAsset | undefined;
 
 test('converts *.svg?svgUse import into valid React component with svg[use], using defaults', async () => {
@@ -27,10 +39,10 @@ test('converts *.svg?svgUse import into valid React component with svg[use], usi
   );
 
   const jsChunk = findEntryChunk(output);
-  expect(jsChunk.code).toMatchInlineSnapshot(`
+  expect(withoutHashes(jsChunk.code)).toMatchInlineSnapshot(`
     "import { createThemedExternalSvg } from '@svg-use/react';
 
-    const url = new URL('assets/arrow-BsgLFTQk.svg', import.meta.url).href;
+    const url = new URL('assets/arrow-[hash].svg', import.meta.url).href;
     const id = "use-href-target";
     const viewBox = "0 0 24 24";
 
@@ -50,10 +62,10 @@ test('converts *.svg?svgUse import when imported from JS', async () => {
   );
 
   const jsChunk = findEntryChunk(output);
-  expect(jsChunk.code).toMatchInlineSnapshot(`
+  expect(withoutHashes(jsChunk.code)).toMatchInlineSnapshot(`
     "import { createThemedExternalSvg } from '@svg-use/react';
 
-    const url = new URL('assets/arrow-BsgLFTQk.svg', import.meta.url).href;
+    const url = new URL('assets/arrow-[hash].svg', import.meta.url).href;
     const id = "use-href-target";
     const viewBox = "0 0 24 24";
 
@@ -73,10 +85,10 @@ test('converts *.svg?svgUse&noTheme import when imported from JS, without touchi
   );
 
   const jsChunk = findEntryChunk(output);
-  expect(jsChunk.code).toMatchInlineSnapshot(`
+  expect(withoutHashes(jsChunk.code)).toMatchInlineSnapshot(`
     "import { createThemedExternalSvg } from '@svg-use/react';
 
-    const url = new URL('assets/arrow-CHDfodaD.svg', import.meta.url).href;
+    const url = new URL('assets/arrow-[hash].svg', import.meta.url).href;
     const id = "use-href-target";
     const viewBox = "0 0 24 24";
 
@@ -114,10 +126,10 @@ describe('plugin options', () => {
     );
 
     const jsChunk = findEntryChunk(output);
-    expect(jsChunk.code).toMatchInlineSnapshot(`
+    expect(withoutHashes(jsChunk.code)).toMatchInlineSnapshot(`
       "import { createThemedExternalSvg } from '@svg-use/react';
 
-      const url = new URL('assets/arrow-UUU4Y5Sw.svg', import.meta.url).href;
+      const url = new URL('assets/arrow-[hash].svg', import.meta.url).href;
       const id = "my-id";
       const viewBox = "0 0 24 24";
 
@@ -166,10 +178,10 @@ describe('plugin options', () => {
     });
 
     const jsChunk = findEntryChunk(output);
-    expect(jsChunk.code).toMatchInlineSnapshot(`
+    expect(withoutHashes(jsChunk.code)).toMatchInlineSnapshot(`
       "import { createMyThemedSvg } from 'my-library/svg';
 
-      const url = new URL('assets/arrow-BsgLFTQk.svg', import.meta.url).href;
+      const url = new URL('assets/arrow-[hash].svg', import.meta.url).href;
       const id = "use-href-target";
       const viewBox = "0 0 24 24";
 
