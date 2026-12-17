@@ -6,8 +6,10 @@ export default defineProject({
   // Tests import the .vue files, so they need the SFC compiler too
   plugins: [vuePlugin()],
   test: {
-    // Run in a real browser, where Vite resolves Vue as it does for apps. Vue's
-    // Node builds do not include the Vapor runtime (as of 3.6).
+    // Run in a real browser, where Vite resolves Vue as it does for apps.
+    // Vitest's DOM emulation (happy-dom, jsdom) runs in Node and always
+    // resolves with the `node` export condition, so `vue` is its Node build,
+    // which has no Vapor runtime (as of 3.6).
     browser: {
       enabled: true,
       provider: playwright(),
