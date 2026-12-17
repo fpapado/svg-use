@@ -1,6 +1,13 @@
 {
   "extends": "../../tsconfig.build.json",
   "compilerOptions": {
-    "lib": ["DOM", "ES2022"]
-  }
+    "lib": ["DOM", "ES2022"],
+    // vite build emits the JS; vue-tsc only emits declarations
+    "emitDeclarationOnly": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    // import.meta.env.SSR, which Vite replaces at build time
+    "types": ["vite/client"]
+  },
+  "include": ["${configDir}/src/**/*.ts", "${configDir}/src/**/*.vue"]
 }

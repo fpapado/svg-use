@@ -1,18 +1,13 @@
 {
   "compilerOptions": {
-    "declaration": true,
-    "declarationMap": true,
-    "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true,
-    "inlineSources": true,
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
     "noUncheckedIndexedAccess": true,
-    "resolveJsonModule": true,
     "skipLibCheck": true,
-    "sourceMap": true,
     "strict": true,
     "target": "ES2022",
-    "lib": ["DOM", "ES2022"]
-  }
+    "lib": ["DOM", "ES2022"],
+    "types": ["vite/client"]
+  },
+  "include": ["src", "*.config.ts", "vitest-setup.ts"]
 }

@@ -6,4 +6,12 @@
  *
  * @packageDocumentation
  */
-export * from './ThemedExternalSvg.js';
+export {
+  configKey,
+  createSvgUse,
+  provideSvgUseConfig,
+  type Config,
+} from './config.js';
+export * from './createThemedExternalSvg.js';
+export type { ThemeProps, ThemedExternalSvgProps } from './props.js';
+export { ThemedExternalSvg } from './component.js';

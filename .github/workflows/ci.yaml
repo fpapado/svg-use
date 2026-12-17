@@ -49,6 +49,11 @@ jobs:
       - name: Lint
         if: steps.install.conclusion == 'success' && !cancelled()
         run: pnpm lint
+      # @svg-use/vue's unit tests run in Vitest's browser mode, because Vue's
+      # Node builds do not include the Vapor runtime
+      - name: Install Playwright Chromium
+        if: steps.install.conclusion == 'success' && !cancelled()
+        run: pnpm exec playwright install --with-deps chromium --no-shell
       - name: Test
         if: steps.install.conclusion == 'success' && !cancelled()
         run: pnpm test

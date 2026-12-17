@@ -4,19 +4,7 @@
 
 # @svg-use/vue
 
-## Primary exports
+## Modules
 
-These are the main exports of this package. You would typically use these when
-creating SVGs with the default theme configuration.
-
-- [configKey](variables/configKey.md)
-- [ThemedExternalSvg](variables/ThemedExternalSvg.md)
-- [createSvgUse](functions/createSvgUse.md)
-- [createThemedExternalSvg](functions/createThemedExternalSvg.md)
-- [provideSvgUseConfig](functions/provideSvgUseConfig.md)
-
-## Other
-
-- [Config](type-aliases/Config.md)
-- [FactoryProps](type-aliases/FactoryProps.md)
-- [ThemedExternalSvgComponent](type-aliases/ThemedExternalSvgComponent.md)
+- [index](index/README.md)
+- [vapor](vapor/README.md)

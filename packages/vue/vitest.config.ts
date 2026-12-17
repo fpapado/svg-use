@@ -1,18 +1,21 @@
 import { defineProject } from 'vitest/config';
+import { playwright } from '@vitest/browser-playwright';
+import vue from '@vitejs/plugin-vue';
 
 export default defineProject({
-  server: {
-    watch: {
-      ignored: [
-        // allow builds to trigger tests (since the loader tests operate with
-        // the JS files)
-        '!**/dist/**',
-      ],
-    },
-  },
+  // Tests import the .vue files, so they need the SFC compiler too
+  plugins: [vue()],
   test: {
-    testTimeout: 1000,
-    environment: 'happy-dom',
+    // Run in a real browser, where Vite resolves Vue as it does for apps. Vue's
+    // Node builds do not include the Vapor runtime (as of 3.6).
+    browser: {
+      enabled: true,
+      provider: playwright(),
+      headless: true,
+      instances: [{ browser: 'chromium' }],
+    },
     setupFiles: ['./vitest-setup.ts'],
+    // Server rendering tests run in Node instead; see vitest.server.config.ts
+    exclude: ['**/node_modules/**', '**/*.server.spec.ts'],
   },
 });

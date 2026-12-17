@@ -1,14 +1,14 @@
-[**@svg-use/vue**](../README.md)
+[**@svg-use/vue**](../../README.md)
 
 ---
 
-[@svg-use/vue](../README.md) / Config
+[@svg-use/vue](../../README.md) / [index](../README.md) / Config
 
 # Type Alias: Config
 
 > **Config** = `object`
 
-Defined in: ThemedExternalSvg.ts:15
+Defined in: config.ts:3
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: ThemedExternalSvg.ts:15
 
 > `optional` **rewritePath?**: (`pathOrHref`) => `string`
 
-Defined in: ThemedExternalSvg.ts:29
+Defined in: config.ts:17
 
 Used to rewrite paths at runtime. This is most useful to account for hosting
 your assets on a CDN.
@@ -46,7 +46,7 @@ responsible for that.
 
 > `optional` **runtimeChecksEnabled?**: `boolean`
 
-Defined in: ThemedExternalSvg.ts:37
+Defined in: config.ts:25
 
 Toggles runtime checks, which help catch common pitfalls with using external
 SVGs, such as needing to be on the same origin.

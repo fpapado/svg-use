@@ -8,7 +8,7 @@ import {
   createThemedExternalSvg,
   provideSvgUseConfig,
   type Config,
-} from './ThemedExternalSvg.js';
+} from './index.js';
 
 const getUse = () =>
   screen.getByRole('img', { name: 'Confirm' }).querySelector('use');
@@ -130,7 +130,7 @@ describe('config', () => {
     render(ThemedExternalSvg, { props: crossOriginProps, attrs });
 
     expect(consoleWarnSpy).toHaveBeenCalledExactlyOnceWith(
-      'The SVG you are trying to load is on the https://my-cdn.com origin, but the current site is http://localhost:3000. SVG use[href] only works with same-origin URLs, and there is no mechanism to make them available cross-origin. Your options are to either self-host the SVG under your own origin, or to set up a proxy.',
+      `The SVG you are trying to load is on the https://my-cdn.com origin, but the current site is ${window.location.origin}. SVG use[href] only works with same-origin URLs, and there is no mechanism to make them available cross-origin. Your options are to either self-host the SVG under your own origin, or to set up a proxy.`,
     );
 
     consoleWarnSpy.mockRestore();

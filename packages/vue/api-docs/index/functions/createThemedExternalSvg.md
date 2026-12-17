@@ -1,8 +1,9 @@
-[**@svg-use/vue**](../README.md)
+[**@svg-use/vue**](../../README.md)
 
 ---
 
-[@svg-use/vue](../README.md) / createThemedExternalSvg
+[@svg-use/vue](../../README.md) / [index](../README.md) /
+createThemedExternalSvg
 
 # Function: createThemedExternalSvg()
 
@@ -25,12 +26,15 @@
 > \}\>, \{ \}\>, \{ \}, \{ \}, \{ \}, \{ \}, `string`,
 > `ComponentProvideOptions`, `true`, \{ \}, `any`\>
 
-Defined in: ThemedExternalSvg.ts:182
+Defined in: createThemedExternalSvg.ts:16
 
 A component factory for a specific
 [ThemedExternalSvg](../variables/ThemedExternalSvg.md), which bakes in its url,
 id and viewBox. Useful for module organisation, and as a target for
 `@svg-use/core`'s `createJsModule` factory function.
+
+This cannot be an SFC: an SFC defines one component, while this creates a new
+one for each SVG at runtime, so it uses a render function.
 
 ## Parameters
 
