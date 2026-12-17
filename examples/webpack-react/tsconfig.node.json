@@ -11,5 +11,5 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["webpack.config.ts", "playwright.config.ts", "e2e/**/*.ts"]
+  "include": ["webpack.config.ts", "playwright.config.ts", "../e2e/**/*.ts"]
 }

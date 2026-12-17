@@ -1,0 +1,6 @@
+{
+  "extends": ["../../typedoc.json"],
+  "out": "api-docs",
+  "entryPoints": ["./src/index.ts", "./src/vapor/index.ts"],
+  "tsconfig": "./tsconfig.typedoc.json"
+}

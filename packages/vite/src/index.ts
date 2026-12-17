@@ -72,7 +72,8 @@ function svgUseDevPlugin(userOptions?: PluginOptions): Plugin {
            * Thus, we use @vite-ignore, which is Vite's built-in way of
            * skipping the default transform.
            */
-          urlForJsModuleReference: `new URL(/* @vite-ignore */ ${JSON.stringify(prefixedId)}, import.meta.url)`,
+          // `.href`, because the `url` export is a string, as in builds
+          urlForJsModuleReference: `new URL(/* @vite-ignore */ ${JSON.stringify(prefixedId)}, import.meta.url).href`,
         };
       },
     }),

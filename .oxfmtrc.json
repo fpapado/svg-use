@@ -27,8 +27,10 @@
     ".claude",
     "pnpm-lock.yaml",
     // auto-generated
-    "examples/shared-library/src/icons",
-    "examples/shared-library/src/index.ts",
+    "examples/shared-react-library/src/icons",
+    "examples/shared-react-library/src/index.ts",
+    "examples/shared-vue-library/src/icons",
+    "examples/shared-vue-library/src/index.ts",
     "**/dist"
   ]
 }

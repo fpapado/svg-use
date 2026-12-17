@@ -88,9 +88,11 @@ Then, refer to these links:
   bundler plugins
 - Refer to [@svg-use/react](./packages/react) for the default React wrapper
   component
+- Refer to [@svg-use/vue](./packages/vue) for the Vue wrapper component
 - Refer to [the examples directory](./examples/) for examples of usage with
   various bundlers and frameworks, as well as
-  [thoughts about how to use this pattern in shared libraries](./examples/shared-library/)
+  [thoughts about how to use this pattern in shared libraries](./examples/shared-react-library/)
+  (with a [Vue counterpart](./examples/shared-vue-library/))
 - Refer to [Contributing](/CONTRIBUTING.md) for how to contribute to this
   project.
 
@@ -229,7 +231,7 @@ of choice.
 
 **Delivery** of shared libraries can be reliable, using the
 `new URL('path/to/svg', import.meta.url)` pattern.
-[An example with notes is provided for these cases](./examples/shared-library/README.md).
+[An example with notes is provided for these cases](./examples/shared-react-library/README.md).
 
 One downside, is the **lack of CORS** for SVG `use[href]` references. This is a
 real issue, that can only be reliably solved at the specification level.

@@ -18,7 +18,7 @@
     "@svg-use/react": "workspace:^",
     "react": "catalog:dev",
     "react-dom": "catalog:dev",
-    "shared-library": "workspace:*"
+    "shared-react-library": "workspace:*"
   },
   "devDependencies": {
     "@svg-use/react": "workspace:^2.0.0",

@@ -22,6 +22,14 @@ RUN for bin in pnpm pn pnpx pnx; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"
 COPY . /app
 WORKDIR /app
 
+# Use a per-project virtual store (node_modules/.pnpm) in the image. With the
+# global virtual store (see pnpm-workspace.yaml), node_modules link into the
+# store, which is a cache mount that later steps cannot see. pnpm ignores
+# unknown config overrides silently, so we rewrite the setting, and fail if it
+# is not there to rewrite.
+RUN grep -qx 'virtualStoreType: global' pnpm-workspace.yaml \
+  && sed -i 's/^virtualStoreType: global$/virtualStoreType: project/' pnpm-workspace.yaml
+
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install
 
 RUN pnpm --recursive build

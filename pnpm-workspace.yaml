@@ -29,6 +29,12 @@ packageExtensions:
       vitest:
         optional: true
 
+# The Vue examples inject @svg-use/vue (dependenciesMeta) instead of linking it,
+# so that it uses the example's Vue (3.5) as an installed package would, and not
+# the 3.6 RC it builds and tests with. Re-sync the copies after a build.
+syncInjectedDepsAfterScripts:
+  - build
+
 requiredScripts:
   - build
   - check-types
@@ -46,3 +52,9 @@ catalogs:
     react-dom: 19.3.1
     "@types/react": 19.3.3
     "@types/react-dom": 19.3.0
+    vue: 3.5.47
+    "@vue/compiler-sfc": 3.5.47
+
+minimumReleaseAgeExclude:
+  # Vue Language Tools v4 alpha, for TypeScript 7.1's content mappers
+  - "@vue/content-mapper@4.0.0-alpha.13"
