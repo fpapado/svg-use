@@ -1,13 +1,26 @@
 {
+  // Type-check .vue files with TypeScript 7.1's content mappers, run with
+  // `tsc --runExternalCode`. Only for our own sources, not for node_modules.
+  "contentMappers": [
+    { "package": "@vue/content-mapper", "include": ["src/**/*"] }
+  ],
   "extends": "../../tsconfig.build.json",
   "compilerOptions": {
     "lib": ["DOM", "ES2022"],
-    // vite build emits the JS; vue-tsc only emits declarations
+    // vite build emits the JS; tsc (with the Vue content mapper) only emits
+    // declarations
     "emitDeclarationOnly": true,
+    // vite build empties dist/ first, so an incremental build would see no
+    // changes and write no declarations
+    "incremental": false,
     "module": "ESNext",
-    "moduleResolution": "Bundler",
-    // import.meta.env.SSR, which Vite replaces at build time
-    "types": ["vite/client"]
+    "moduleResolution": "Bundler"
   },
-  "include": ["${configDir}/src/**/*.ts", "${configDir}/src/**/*.vue"]
+  "include": ["${configDir}/src/**/*.ts", "${configDir}/src/**/*.vue"],
+  // Server build entries: they share the client entries' types
+  "exclude": [
+    "${configDir}/**/*.spec.*",
+    "${configDir}/**/test",
+    "${configDir}/src/**/*.server.ts"
+  ]
 }

@@ -26,7 +26,8 @@ createThemedExternalSvg
 > \}\>, \{ \}\>, \{ \}, \{ \}, \{ \}, \{ \}, `string`,
 > `ComponentProvideOptions`, `true`, \{ \}, `any`\>
 
-Defined in: createThemedExternalSvg.ts:16
+Defined in:
+[createThemedExternalSvg.ts:16](https://github.com/fpapado/svg-use/blob/main/packages/vue/src/createThemedExternalSvg.ts#L16)
 
 A component factory for a specific
 [ThemedExternalSvg](../variables/ThemedExternalSvg.md), which bakes in its url,

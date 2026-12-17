@@ -1,4 +1,9 @@
 {
+  // Type-check .vue files with TypeScript 7.1's content mappers, run with
+  // `tsc --runExternalCode`. Only for our own sources, not for node_modules.
+  "contentMappers": [
+    { "package": "@vue/content-mapper", "include": ["src/**/*"] }
+  ],
   "compilerOptions": {
     "module": "ESNext",
     "moduleResolution": "Bundler",
@@ -9,5 +14,5 @@
     "lib": ["DOM", "ES2022"],
     "types": ["vite/client"]
   },
-  "include": ["src", "*.config.ts", "vitest-setup.ts"]
+  "include": ["src", "*.config.ts", "vue-plugin.ts", "vitest-setup.ts"]
 }

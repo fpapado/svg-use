@@ -1,11 +1,10 @@
 import { defineProject } from 'vitest/config';
-import vue from '@vitejs/plugin-vue';
+import { vuePlugin } from './vue-plugin.js';
 
 // Server rendering tests, in Node. Vitest transforms the code for SSR here, so
-// the SFCs compile to string renderers and `import.meta.env.SSR` is true, as in
-// the server build.
+// the SFCs compile to string renderers, as in the server build.
 export default defineProject({
-  plugins: [vue()],
+  plugins: [vuePlugin()],
   test: {
     name: 'vue-server',
     environment: 'node',

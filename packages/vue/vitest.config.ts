@@ -1,10 +1,10 @@
 import { defineProject } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
-import vue from '@vitejs/plugin-vue';
+import { vuePlugin } from './vue-plugin.js';
 
 export default defineProject({
   // Tests import the .vue files, so they need the SFC compiler too
-  plugins: [vue()],
+  plugins: [vuePlugin()],
   test: {
     // Run in a real browser, where Vite resolves Vue as it does for apps. Vue's
     // Node builds do not include the Vapor runtime (as of 3.6).

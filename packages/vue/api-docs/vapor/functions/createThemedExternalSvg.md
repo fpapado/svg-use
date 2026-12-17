@@ -7,10 +7,20 @@ createThemedExternalSvg
 
 # Function: createThemedExternalSvg()
 
-> **createThemedExternalSvg**(`factoryProps`):
-> `DefineVaporSetupFnComponent`\<[`ThemeProps`](../../index/type-aliases/ThemeProps.md)\>
+> **createThemedExternalSvg**(`__namedParameters`):
+> `DefineVaporSetupFnComponent`\<[`ThemeProps`](../../index/type-aliases/ThemeProps.md),
+> \{ \}, `StaticSlots`,
+> [`Record`](https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type)\<`string`,
+> `any`\>, `VaporComponentInstance`\<\{ \}, \{ \}, `StaticSlots`,
+> [`Record`](https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type)\<`string`,
+> `any`\>, `Block`,
+> [`Record`](https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type)\<`string`,
+> `any`\>\> \| `VaporFragment`\<`Block`\>,
+> [`ThemeProps`](../../index/type-aliases/ThemeProps.md) & `object` &
+> `ReservedProps` & `AllowedComponentProps` & `ComponentCustomProps`\>
 
-Defined in: vapor/createThemedExternalSvg.ts:59
+Defined in:
+[vapor/createThemedExternalSvg.ts:17](https://github.com/fpapado/svg-use/blob/main/packages/vue/src/vapor/createThemedExternalSvg.ts#L17)
 
 The Vapor mode counterpart of `createThemedExternalSvg`: a component factory for
 a specific Vapor [ThemedExternalSvg](../variables/ThemedExternalSvg.md), which
@@ -22,10 +32,19 @@ passed as getters, so that they stay reactive.
 
 ## Parameters
 
-### factoryProps
+### \_\_namedParameters
 
 [`FactoryProps`](../../index/type-aliases/FactoryProps.md)
 
 ## Returns
 
-`DefineVaporSetupFnComponent`\<[`ThemeProps`](../../index/type-aliases/ThemeProps.md)\>
+`DefineVaporSetupFnComponent`\<[`ThemeProps`](../../index/type-aliases/ThemeProps.md),
+\{ \}, `StaticSlots`,
+[`Record`](https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type)\<`string`,
+`any`\>, `VaporComponentInstance`\<\{ \}, \{ \}, `StaticSlots`,
+[`Record`](https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type)\<`string`,
+`any`\>, `Block`,
+[`Record`](https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type)\<`string`,
+`any`\>\> \| `VaporFragment`\<`Block`\>,
+[`ThemeProps`](../../index/type-aliases/ThemeProps.md) & `object` &
+`ReservedProps` & `AllowedComponentProps` & `ComponentCustomProps`\>

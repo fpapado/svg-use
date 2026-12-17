@@ -4,7 +4,8 @@ import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 
 import * as main from './index.js';
-import * as vapor from './vapor/index.js';
+// The server build uses index.server.ts in place of index.ts
+import * as vapor from './vapor/index.server.js';
 import { factoryProps, serverHtml } from './test/ssrFixtures.js';
 
 describe.each([

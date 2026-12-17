@@ -9,7 +9,8 @@
 > `const` **ThemedExternalSvg**: `DefineVaporComponent`\<\{ \}, `string`,
 > [`ThemedExternalSvgProps`](../../index/interfaces/ThemedExternalSvgProps.md)\>
 
-Defined in: vapor/component.ts:14
+Defined in:
+[vapor/component.ts:14](https://github.com/fpapado/svg-use/blob/main/packages/vue/src/vapor/component.ts#L14)
 
 The Vapor mode counterpart of `ThemedExternalSvg`.
 

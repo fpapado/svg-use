@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite';
-import vue from '@vitejs/plugin-vue';
+import { vuePlugin } from './vue-plugin.js';
 
 // Builds the library (JS only): compiles the SFCs with @vitejs/plugin-vue.
-// Types come from vue-tsc.
+// Types come from tsc, with the Vue content mapper.
 //
 // It runs twice: `vite build` for the client (dist/), and `vite build --ssr`
 // for the server (dist/server/), where the SFCs compile to string renderers.
@@ -10,13 +10,16 @@ import vue from '@vitejs/plugin-vue';
 // functions that Vue's Node build does not have. package.json picks the server
 // build with the `node` export condition, as Vue itself does.
 export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [vue()],
+  plugins: [vuePlugin()],
   build: {
     lib: {
       entry: {
         'index': 'src/index.ts',
-        // Opt-in Vapor mode components (Vue 3.6+)
-        'vapor/index': 'src/vapor/index.ts',
+        // Opt-in Vapor mode components (Vue 3.6+), with a separate server
+        // version of the component factory
+        'vapor/index': isSsrBuild
+          ? 'src/vapor/index.server.ts'
+          : 'src/vapor/index.ts',
       },
       formats: ['es'],
     },

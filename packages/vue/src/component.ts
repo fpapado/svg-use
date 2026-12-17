@@ -15,4 +15,6 @@ import type { ThemedExternalSvgProps } from './props.js';
  * @category Primary exports
  */
 export const ThemedExternalSvg =
-  Component as DefineComponent<ThemedExternalSvgProps>;
+  // The inferred type also types fallthrough attributes, which
+  // DefineComponent does not, so they do not overlap enough for a plain cast
+  Component as unknown as DefineComponent<ThemedExternalSvgProps>;
