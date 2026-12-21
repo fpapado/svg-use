@@ -60,7 +60,7 @@
     "@types/node": "catalog:dev",
     "@types/webpack": "5.28.5",
     "memfs": "4.80.1",
-    "webpack": "5.113.0"
+    "webpack": "5.114.0"
   },
   "peerDependencies": {
     "@svg-use/react": "workspace:^",
