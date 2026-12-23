@@ -183,7 +183,7 @@ new versions to npm, and a maintainer makes them public.
 1. Run the [Finalize release](.github/workflows/release-finalize.yaml) workflow,
    to create the git tags and GitHub releases. It also runs daily. If it cannot
    tag a commit because workflow files have changed since, run
-   `node scripts/release/finalize.mjs` locally.
+   `node scripts/release/finalize.mts` locally.
 
 Every push to `main` stages the versions that are not live yet, and skips the
 ones that are already staged. If you reject a version with

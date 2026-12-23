@@ -3,7 +3,7 @@
  * go live only once a maintainer approves them with 2FA, see "Releasing" in
  * CONTRIBUTING.md.
  *
- * Usage: node scripts/release/stage.mjs <pack-dir> [...pnpm stage publish args]
+ * Usage: node scripts/release/stage.mts <pack-dir> [...pnpm stage publish args]
  *
  * We do not use `changeset publish --stage`, because:
  * - it would need the full dependency tree installed in the job that holds the
@@ -17,17 +17,28 @@ import path from 'node:path';
 
 const [packDir, ...publishArgs] = process.argv.slice(2);
 if (!packDir) {
-  throw new Error('Usage: node scripts/release/stage.mjs <pack-dir>');
+  throw new Error('Usage: node scripts/release/stage.mts <pack-dir>');
 }
 
 /** The registry's reply when a version is already staged, or already live */
 const ALREADY_DONE = /status 409.*previously published version/s;
 
-const { plan } = JSON.parse(
+/** The parts that we use of the plan that `changeset pack` writes */
+type PublishPlan = {
+  plan: {
+    name: string;
+    version: string;
+    access: string;
+    tag: string;
+    tarball: { path: string };
+  }[][];
+};
+
+const { plan }: PublishPlan = JSON.parse(
   readFileSync(path.join(packDir, 'publish-plan.json'), 'utf8'),
 );
 
-const rows = [];
+const rows: string[][] = [];
 let failed = false;
 
 // The plan is sorted topologically. Stop at the first failure, so that a staged

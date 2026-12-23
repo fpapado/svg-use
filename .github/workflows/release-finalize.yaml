@@ -29,6 +29,10 @@ jobs:
           # The script reads changelogs at the commits that were released
           fetch-depth: 0
           persist-credentials: false
-      - run: node scripts/release/finalize.mjs
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          node-version-file: ".nvmrc"
+          install: false
+      - run: node scripts/release/finalize.mts
         env:
           GH_TOKEN: ${{ github.token }}

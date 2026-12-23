@@ -116,4 +116,4 @@ jobs:
         with:
           artifact-ids: ${{ needs.pack.outputs.pack-dir-artifact-id }}
           path: ${{ runner.temp }}/pack
-      - run: node scripts/release/stage.mjs "$RUNNER_TEMP/pack" --provenance
+      - run: node scripts/release/stage.mts "$RUNNER_TEMP/pack" --provenance
