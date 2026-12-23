@@ -30,7 +30,13 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "node": "./dist/server/index.js",
       "default": "./dist/index.js"
+    },
+    "./vapor": {
+      "types": "./dist/vapor/index.d.ts",
+      "node": "./dist/server/vapor/index.js",
+      "default": "./dist/vapor/index.js"
     },
     "./package.json": "./package.json"
   },
@@ -38,25 +44,26 @@
     "api-docs": "typedoc && oxfmt api-docs",
     "api-docs:watch": "typedoc --watch",
     "build": "pnpm build:lib",
-    "build:lib": "vite build && tsc --runExternalCode -p tsconfig.build.json",
+    "build:lib": "vite build && vite build --ssr && tsc --runExternalCode -p tsconfig.build.json",
     "build:lib:watch": "vite build --watch",
     "check-types": "tsc --runExternalCode --noEmit",
     "check-types:watch": "tsc --runExternalCode --noEmit --watch",
     "dev": "npm-run-all --parallel build:lib:watch test",
     "prepublishOnly": "pnpm build && publint && attw --config-path ./.attw.json --pack",
-    "test": "vitest"
+    "test": "vitest run && vitest run --config vitest.server.config.ts"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/vue": "8.1.0",
     "@vitejs/plugin-vue": "6.1.1",
-    "@vue/compiler-sfc": "catalog:dev",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vue/compiler-sfc": "3.6.0-rc.19",
     "@vue/content-mapper": "4.0.0-alpha.13",
-    "happy-dom": "21.0.4",
+    "playwright": "1.66.0",
     "typescript": "7.1.1-rc",
     "vite": "catalog:dev",
     "vitest": "5.1.2",
-    "vue": "catalog:dev"
+    "vue": "3.6.0-rc.19"
   },
   "peerDependencies": {
     "vue": "^3.3"

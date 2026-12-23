@@ -1,1 +1,3 @@
 dist/
+# Vitest browser mode attachments, such as failure screenshots
+.vitest/

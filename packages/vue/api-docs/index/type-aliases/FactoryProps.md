@@ -1,8 +1,8 @@
-[**@svg-use/vue**](../README.md)
+[**@svg-use/vue**](../../README.md)
 
 ---
 
-[@svg-use/vue](../README.md) / FactoryProps
+[@svg-use/vue](../../README.md) / [index](../README.md) / FactoryProps
 
 # Type Alias: FactoryProps
 

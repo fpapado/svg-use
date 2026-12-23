@@ -1,8 +1,9 @@
-[**@svg-use/vue**](../README.md)
+[**@svg-use/vue**](../../README.md)
 
 ---
 
-[@svg-use/vue](../README.md) / ThemedExternalSvgComponent
+[@svg-use/vue](../../README.md) / [vapor](../README.md) /
+ThemedExternalSvgComponent
 
 # Type Alias: ThemedExternalSvgComponent
 
@@ -11,7 +12,7 @@
 > [`createThemedExternalSvg`](../functions/createThemedExternalSvg.md)\>
 
 Defined in:
-[createThemedExternalSvg.ts:32](https://github.com/fpapado/svg-use/blob/main/packages/vue/src/createThemedExternalSvg.ts#L32)
+[vapor/createThemedExternalSvg.ts:46](https://github.com/fpapado/svg-use/blob/main/packages/vue/src/vapor/createThemedExternalSvg.ts#L46)
 
-The component returned by
+The component returned by the Vapor
 [createThemedExternalSvg](../functions/createThemedExternalSvg.md).

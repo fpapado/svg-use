@@ -131,9 +131,38 @@ createApp(App)
 To configure only part of the application, call `provideSvgUseConfig(config)` in
 a component's `setup`. Pass a `reactive` object to change the config at runtime.
 
+## Vapor mode
+
+[Vapor mode](https://github.com/vuejs/core/releases/tag/v3.6.0-alpha.1)
+components render without the virtual DOM. `@svg-use/vue/vapor` exports Vapor
+versions of `ThemedExternalSvg` and `createThemedExternalSvg`, with the same
+props, and the same `createSvgUse` / `provideSvgUseConfig` config.
+
+It requires Vue 3.6 or later, which is in release candidates at the time of
+writing, so expect changes. The main `@svg-use/vue` entry works with Vue 3.3 and
+later.
+
+To generate Vapor components from your SVG imports, point the bundler plugin's
+`componentFactory` at the subpath:
+
+```ts
+svgUse({
+  componentFactory: {
+    functionName: 'createThemedExternalSvg',
+    importFrom: '@svg-use/vue/vapor',
+  },
+});
+```
+
+Use the components in an app created with `createVaporApp`, or alongside virtual
+DOM components with `vaporInteropPlugin`. Unlike the main entry, a template ref
+on a Vapor component does not expose `$el`.
+
 ## Server-side rendering
 
-The components render on the server, and hydrate in the browser with
+Both entries server-render. In Node, the `node` export condition selects a build
+where the components render to strings, as Vue's own packages do. Hydrate the
+Vapor components with `createVaporSSRApp`, and the main ones with
 `createSSRApp`.
 
 ## Worked example

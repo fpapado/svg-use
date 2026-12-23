@@ -1,8 +1,8 @@
-[**@svg-use/vue**](../README.md)
+[**@svg-use/vue**](../../README.md)
 
 ---
 
-[@svg-use/vue](../README.md) / Config
+[@svg-use/vue](../../README.md) / [index](../README.md) / Config
 
 # Type Alias: Config
 

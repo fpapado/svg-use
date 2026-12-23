@@ -1,8 +1,8 @@
-[**@svg-use/vue**](../README.md)
+[**@svg-use/vue**](../../README.md)
 
 ---
 
-[@svg-use/vue](../README.md) / ThemedExternalSvg
+[@svg-use/vue](../../README.md) / [index](../README.md) / ThemedExternalSvg
 
 # Variable: ThemedExternalSvg
 

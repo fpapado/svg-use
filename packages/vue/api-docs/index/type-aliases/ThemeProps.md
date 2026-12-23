@@ -1,8 +1,8 @@
-[**@svg-use/vue**](../README.md)
+[**@svg-use/vue**](../../README.md)
 
 ---
 
-[@svg-use/vue](../README.md) / ThemeProps
+[@svg-use/vue](../../README.md) / [index](../README.md) / ThemeProps
 
 # Type Alias: ThemeProps
 

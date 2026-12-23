@@ -1,8 +1,8 @@
-[**@svg-use/vue**](../README.md)
+[**@svg-use/vue**](../../README.md)
 
 ---
 
-[@svg-use/vue](../README.md) / ThemedExternalSvgProps
+[@svg-use/vue](../../README.md) / [index](../README.md) / ThemedExternalSvgProps
 
 # Interface: ThemedExternalSvgProps
 

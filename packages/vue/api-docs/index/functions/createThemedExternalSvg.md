@@ -1,8 +1,9 @@
-[**@svg-use/vue**](../README.md)
+[**@svg-use/vue**](../../README.md)
 
 ---
 
-[@svg-use/vue](../README.md) / createThemedExternalSvg
+[@svg-use/vue](../../README.md) / [index](../README.md) /
+createThemedExternalSvg
 
 # Function: createThemedExternalSvg()
 
