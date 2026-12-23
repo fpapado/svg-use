@@ -1,16 +1,15 @@
-[**@svg-use/vue**](../../README.md)
+[**@svg-use/vue**](../README.md)
 
 ---
 
-[@svg-use/vue](../../README.md) / [index](../README.md) / ThemedExternalSvg
+[@svg-use/vue](../README.md) / ThemedExternalSvg
 
 # Variable: ThemedExternalSvg
 
 > `const` **ThemedExternalSvg**:
 > `DefineComponent`\<[`ThemedExternalSvgProps`](../interfaces/ThemedExternalSvgProps.md)\>
 
-Defined in:
-[component.ts:17](https://github.com/fpapado/svg-use/blob/main/packages/vue/src/component.ts#L17)
+Defined in: component.ts:17
 
 The main Vue component, which wires up `svg > use[href]`, as well as the default
 theme (custom properties) from `@svg-use/core`. Accepts props for setting the

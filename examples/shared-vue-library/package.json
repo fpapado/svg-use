@@ -35,11 +35,6 @@
     "tsx": "4.23.16",
     "vue": "catalog:dev"
   },
-  "dependenciesMeta": {
-    "@svg-use/vue": {
-      "injected": true
-    }
-  },
   "peerDependencies": {
     "vue": "^3.3"
   }

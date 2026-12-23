@@ -23,10 +23,5 @@
     "@vue/content-mapper": "4.0.0-alpha.13",
     "typescript": "7.1.1-rc",
     "vite": "catalog:dev"
-  },
-  "dependenciesMeta": {
-    "@svg-use/vue": {
-      "injected": true
-    }
   }
 }

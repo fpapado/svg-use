@@ -1,15 +1,14 @@
-[**@svg-use/vue**](../../README.md)
+[**@svg-use/vue**](../README.md)
 
 ---
 
-[@svg-use/vue](../../README.md) / [index](../README.md) / Config
+[@svg-use/vue](../README.md) / Config
 
 # Type Alias: Config
 
 > **Config** = `object`
 
-Defined in:
-[config.ts:3](https://github.com/fpapado/svg-use/blob/main/packages/vue/src/config.ts#L3)
+Defined in: config.ts:3
 
 ## Properties
 
@@ -17,8 +16,7 @@ Defined in:
 
 > `optional` **rewritePath?**: (`pathOrHref`) => `string`
 
-Defined in:
-[config.ts:17](https://github.com/fpapado/svg-use/blob/main/packages/vue/src/config.ts#L17)
+Defined in: config.ts:17
 
 Used to rewrite paths at runtime. This is most useful to account for hosting
 your assets on a CDN.
@@ -48,8 +46,7 @@ responsible for that.
 
 > `optional` **runtimeChecksEnabled?**: `boolean`
 
-Defined in:
-[config.ts:25](https://github.com/fpapado/svg-use/blob/main/packages/vue/src/config.ts#L25)
+Defined in: config.ts:25
 
 Toggles runtime checks, which help catch common pitfalls with using external
 SVGs, such as needing to be on the same origin.

@@ -16,11 +16,5 @@
     "module": "ESNext",
     "moduleResolution": "Bundler"
   },
-  "include": ["${configDir}/src/**/*.ts", "${configDir}/src/**/*.vue"],
-  // Server build entries: they share the client entries' types
-  "exclude": [
-    "${configDir}/**/*.spec.*",
-    "${configDir}/**/test",
-    "${configDir}/src/**/*.server.ts"
-  ]
+  "include": ["${configDir}/src/**/*.ts", "${configDir}/src/**/*.vue"]
 }
