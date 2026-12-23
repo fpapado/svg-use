@@ -8,7 +8,7 @@
  * Needs an authenticated `gh`, and a full clone with tags. Safe to re-run.
  */
 import { execFileSync } from 'node:child_process';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 const REPO = 'fpapado/svg-use';
 const WORKFLOW = '.github/workflows/release.yaml';
@@ -105,9 +105,11 @@ const tags = new Set(
 );
 
 for (const directory of readdirSync('packages')) {
-  const { name }: { name: string } = JSON.parse(
-    readFileSync(`packages/${directory}/package.json`, 'utf8'),
-  );
+  const manifest = `packages/${directory}/package.json`;
+  // Local checkouts can have other files here, such as tool state
+  if (!existsSync(manifest)) continue;
+
+  const { name }: { name: string } = JSON.parse(readFileSync(manifest, 'utf8'));
   const metadata = await fetchJson<PackageMetadata>(
     `${REGISTRY}/${encodeURIComponent(name)}`,
   );
