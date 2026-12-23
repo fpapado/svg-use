@@ -1,7 +1,7 @@
 {
   "name": "shared-library",
   "version": "1.0.2",
-  "private": "true",
+  "private": true,
   "description": "",
   "keywords": [],
   "license": "MIT",
