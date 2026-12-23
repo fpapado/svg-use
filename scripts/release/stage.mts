@@ -20,8 +20,11 @@ if (!packDir) {
   throw new Error('Usage: node scripts/release/stage.mts <pack-dir>');
 }
 
-/** The registry's reply when a version is already staged, or already live */
-const ALREADY_DONE = /status 409.*previously published version/s;
+/**
+ * The registry's replies when a version is already staged, or already live. The
+ * wording does not tell which one it is.
+ */
+const ALREADY_DONE = /status 409.*previously (published|staged) version/s;
 
 /** The parts that we use of the plan that `changeset pack` writes */
 type PublishPlan = {
