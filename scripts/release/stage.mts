@@ -20,8 +20,11 @@ if (!packDir) {
   throw new Error('Usage: node scripts/release/stage.mts <pack-dir>');
 }
 
-/** The registry's reply when a version is already staged, or already live */
-const ALREADY_DONE = /status 409.*previously published version/s;
+/**
+ * The registry's replies when a version is already staged, or already live. The
+ * wording does not tell which one it is.
+ */
+const ALREADY_DONE = /status 409.*previously (published|staged) version/s;
 
 /** The parts that we use of the plan that `changeset pack` writes */
 type PublishPlan = {
@@ -87,7 +90,7 @@ if (process.env.GITHUB_STEP_SUMMARY) {
       '',
       failed
         ? 'Do not approve anything until a re-run of this workflow succeeds.'
-        : 'Review, then approve with `pnpm stage approve`. See CONTRIBUTING.md.',
+        : 'Review, then approve one at a time, in this order, with `pnpm stage approve <stage-id>`. See CONTRIBUTING.md.',
       '',
     ].join('\n'),
   );

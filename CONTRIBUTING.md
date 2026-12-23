@@ -159,8 +159,9 @@ Releases are for maintainers. They use
 new versions to npm, and a maintainer makes them public.
 
 1. Merge the "Version Packages" PR. The
-   [Release](.github/workflows/release.yaml) workflow builds the packages and
-   stages them. Continue only if it succeeds.
+   [Release](.github/workflows/release.yaml) workflow builds the packages, waits
+   for you to approve its "Stage on npm" job, and stages them. Continue only if
+   it succeeds.
 1. Review what was staged. Check that the versions, stage ids and SHASUMs match
    the summary of the workflow run, and that the files are what you expect:
 
@@ -170,15 +171,16 @@ new versions to npm, and a maintainer makes them public.
    pnpm stage download <stage-id>
    ```
 
-1. Approve all of the packages together, from the root of this repository:
+1. Approve the packages one at a time, in the order of the summary, which lists
+   dependencies before their dependents. If one fails, stop there:
 
    ```shell
-   pnpm stage approve
+   pnpm stage approve <stage-id>
    ```
 
-   pnpm asks for 2FA, and approves dependencies before their dependents. Prefer
-   this over npmjs.com, which can publish a package even if approving its
-   dependency failed.
+   pnpm can also approve several packages at once. However, with browser-based
+   2FA (such as a passkey), it can ask for a one-time password after the first
+   one, instead of opening the browser again.
 
 1. Run the [Finalize release](.github/workflows/release-finalize.yaml) workflow,
    to create the git tags and GitHub releases. It also runs daily. If it cannot
