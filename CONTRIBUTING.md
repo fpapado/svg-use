@@ -158,6 +158,23 @@ Releases are for maintainers. They use
 [npm staged publishing](https://docs.npmjs.com/staged-publishing/): CI uploads
 new versions to npm, and a maintainer makes them public.
 
+```mermaid
+flowchart TD
+  merge{{"Merge a PR to main"}} --> pending{"Pending changesets?"}
+  pending -- "Yes" --> version["CI opens or updates the Version Packages PR"]
+  version -- "Merge it" --> merge
+  pending -- "No" --> unpublished{"Versions not live on npm?"}
+  unpublished -- "No" --> done["Nothing to release"]
+  unpublished -- "Yes" --> pack["CI builds and packs"]
+  pack --> job{{"Approve the job on GitHub"}}
+  job --> stage["CI stages on npm, with provenance"]
+  stage --> approve{{"Review, then approve each package on npm with 2FA"}}
+  approve --> live["Live on npm"]
+  live --> tag["CI creates git tags and GitHub releases, daily or when run manually"]
+```
+
+Hexagons are the steps that a maintainer does.
+
 1. Merge the "Version Packages" PR. The
    [Release](.github/workflows/release.yaml) workflow builds the packages, waits
    for you to approve its "Stage on npm" job, and stages them. Continue only if
