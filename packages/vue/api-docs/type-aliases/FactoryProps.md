@@ -8,7 +8,8 @@
 
 > **FactoryProps** = `object`
 
-Defined in: createThemedExternalSvg.ts:4
+Defined in:
+[createThemedExternalSvg.ts:4](https://github.com/fpapado/svg-use/blob/main/packages/vue/src/createThemedExternalSvg.ts#L4)
 
 ## Properties
 
@@ -16,7 +17,8 @@ Defined in: createThemedExternalSvg.ts:4
 
 > **id**: `string`
 
-Defined in: createThemedExternalSvg.ts:4
+Defined in:
+[createThemedExternalSvg.ts:4](https://github.com/fpapado/svg-use/blob/main/packages/vue/src/createThemedExternalSvg.ts#L4)
 
 ---
 
@@ -24,7 +26,8 @@ Defined in: createThemedExternalSvg.ts:4
 
 > **url**: `string`
 
-Defined in: createThemedExternalSvg.ts:4
+Defined in:
+[createThemedExternalSvg.ts:4](https://github.com/fpapado/svg-use/blob/main/packages/vue/src/createThemedExternalSvg.ts#L4)
 
 ---
 
@@ -32,4 +35,5 @@ Defined in: createThemedExternalSvg.ts:4
 
 > **viewBox**: `string`
 
-Defined in: createThemedExternalSvg.ts:4
+Defined in:
+[createThemedExternalSvg.ts:4](https://github.com/fpapado/svg-use/blob/main/packages/vue/src/createThemedExternalSvg.ts#L4)
