@@ -1,0 +1,34 @@
+name: Finalize release
+
+# Creates git tags and GitHub releases for versions that were approved on npm.
+# npm cannot notify us of approvals, so run this manually after approving, or
+# wait for the schedule. It also fails if a live version did not come from
+# release.yaml on main.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 6 * * *"
+
+concurrency: ${{ github.workflow }}
+
+permissions: {}
+
+jobs:
+  finalize:
+    name: Tag and create GitHub releases
+    # do not run on forks
+    if: github.repository == 'fpapado/svg-use' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # to create tags and releases
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          # The script reads changelogs at the commits that were released
+          fetch-depth: 0
+          persist-credentials: false
+      - run: node scripts/release/finalize.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -151,3 +151,56 @@ pnpm test:e2e:update-snapshots
 
 After a few minutes, snapshots should be written in their respective
 directories. Simply commit and push!
+
+## Releasing
+
+Releases are for maintainers. They use
+[npm staged publishing](https://docs.npmjs.com/staged-publishing/): CI uploads
+new versions to npm, and a maintainer makes them public.
+
+1. Merge the "Version Packages" PR. The
+   [Release](.github/workflows/release.yaml) workflow builds the packages and
+   stages them. Continue only if it succeeds.
+1. Review what was staged. Check that the versions, stage ids and SHASUMs match
+   the summary of the workflow run, and that the files are what you expect:
+
+   ```shell
+   pnpm login
+   pnpm stage list
+   pnpm stage download <stage-id>
+   ```
+
+1. Approve all of the packages together, from the root of this repository:
+
+   ```shell
+   pnpm stage approve
+   ```
+
+   pnpm asks for 2FA, and approves dependencies before their dependents. Prefer
+   this over npmjs.com, which can publish a package even if approving its
+   dependency failed.
+
+1. Run the [Finalize release](.github/workflows/release-finalize.yaml) workflow,
+   to create the git tags and GitHub releases. It also runs daily. If it cannot
+   tag a commit because workflow files have changed since, run
+   `node scripts/release/finalize.mjs` locally.
+
+Every push to `main` stages the versions that are not live yet, and skips the
+ones that are already staged. If you reject a version with
+`pnpm stage reject <stage-id>`, then the next push stages it again. To abandon
+it for good, merge a changeset that bumps past it.
+
+### Releasing a new package
+
+Trusted publishing only works for packages that exist on npm, so CI cannot stage
+the first version. Before merging the first "Version Packages" PR that includes
+the package:
+
+1. From the package's directory, run
+   `pnpm build && pnpm stage publish --access public`. npm creates the package,
+   with a public `0.0.0-stage` placeholder version.
+1. Add a trusted publisher in the package's settings on npmjs.com, for the
+   `release.yaml` workflow and the `npm` environment, without allowing
+   `npm publish`. It expires if it is not used within two days.
+1. Merge the "Version Packages" PR. Once CI has staged the real version, reject
+   the one that you staged, because it has no provenance.
