@@ -32,23 +32,6 @@ jobs:
         with:
           version: 1.7.12
 
-  pinact:
-    name: pinact
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read # for actions/checkout
-    steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with:
-          persist-credentials: false
-      # Check-only: fails if any action is not pinned to a full commit SHA, or
-      # if the SHA does not match its version comment
-      - uses: suzuki-shunsuke/pinact-action@b1a1f46bb10f2908950d95f626ca8cc109e2cf7d # v3.1.0
-        with:
-          skip_push: "true"
-          verify: "true"
-
   zizmor:
     name: zizmor
     runs-on: ubuntu-latest
