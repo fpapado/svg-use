@@ -8,7 +8,7 @@
  * Needs an authenticated `gh`, and a full clone with tags. Safe to re-run.
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
 
 const REPO = 'fpapado/svg-use';
 const WORKFLOW = '.github/workflows/release.yaml';
@@ -17,6 +17,9 @@ const REGISTRY = 'https://registry.npmjs.org';
 const SINCE = Date.parse('2026-12-23T00:00:00Z');
 /** Published by npm itself, when a new package is created by staging it */
 const PLACEHOLDER_VERSION = '0.0.0-stage';
+
+/** The parts that we use of `pnpm list --json` */
+type WorkspacePackage = { name: string; path: string; private: boolean };
 
 /** The parts that we use of the registry's package metadata */
 type PackageMetadata = {
@@ -87,10 +90,7 @@ async function getSourceCommit(name: string, version: string) {
 }
 
 function getReleaseNotes(directory: string, version: string, commit: string) {
-  const changelog = run('git', [
-    'show',
-    `${commit}:packages/${directory}/CHANGELOG.md`,
-  ]);
+  const changelog = run('git', ['show', `${commit}:${directory}/CHANGELOG.md`]);
   const section = changelog
     .split(/^## /m)
     .find((part) => part.startsWith(`${version}\n`));
@@ -104,12 +104,17 @@ const tags = new Set(
     .map((line) => line.split('refs/tags/')[1]),
 );
 
-for (const directory of readdirSync('packages')) {
-  const manifest = `packages/${directory}/package.json`;
-  // Local checkouts can have other files here, such as tool state
-  if (!existsSync(manifest)) continue;
+const workspacePackages: WorkspacePackage[] = JSON.parse(
+  run('pnpm', ['list', '--recursive', '--depth', '-1', '--json']),
+);
 
-  const { name }: { name: string } = JSON.parse(readFileSync(manifest, 'utf8'));
+for (const {
+  name,
+  path: packagePath,
+  private: isPrivate,
+} of workspacePackages) {
+  if (isPrivate) continue;
+
   const metadata = await fetchJson<PackageMetadata>(
     `${REGISTRY}/${encodeURIComponent(name)}`,
   );
@@ -128,9 +133,13 @@ for (const directory of readdirSync('packages')) {
 
     try {
       const commit = await getSourceCommit(name, version);
-      const notes = getReleaseNotes(directory, version, commit);
+      const notes = getReleaseNotes(
+        path.relative(process.cwd(), packagePath),
+        version,
+        commit,
+      );
       console.log(
-        `${dryRun ? 'Would release' : 'Releasing'} ${tag}, ${commit}`,
+        `${dryRun ? 'Would mark' : 'Marking'} ${tag} as released on GitHub (built from commit ${commit.slice(0, 7)})`,
       );
       if (dryRun) continue;
       run(
