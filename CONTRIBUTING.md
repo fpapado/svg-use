@@ -166,7 +166,7 @@ flowchart TD
   pending -- "No" --> unpublished{"Versions not live on npm?"}
   unpublished -- "No" --> done["Nothing to release"]
   unpublished -- "Yes" --> pack["CI builds and packs"]
-  pack --> job{{"Approve the job on GitHub"}}
+  pack --> job{{"Approve the Stage on npm job on GitHub (npm environment, only for main)"}}
   job --> stage["CI stages on npm, with provenance"]
   stage --> approve{{"Review, then approve each package on npm with 2FA"}}
   approve --> live["Live on npm"]
@@ -176,9 +176,14 @@ flowchart TD
 Hexagons are the steps that a maintainer does.
 
 1. Merge the "Version Packages" PR. The
-   [Release](.github/workflows/release.yaml) workflow builds the packages, waits
-   for you to approve its "Stage on npm" job, and stages them. Continue only if
-   it succeeds.
+   [Release](.github/workflows/release.yaml) workflow builds the packages.
+1. Approve the "Stage on npm" job, with "Review deployments" on the page of the
+   workflow run. The job uses the `npm`
+   [environment](https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments),
+   which requires a review from a maintainer, and only accepts jobs that run on
+   `main`. npm only trusts jobs from that environment, so a workflow that was
+   changed on another branch cannot stage anything. Continue only if the
+   workflow succeeds.
 1. Review what was staged. Check that the versions, stage ids and SHASUMs match
    the summary of the workflow run, and that the files are what you expect:
 
