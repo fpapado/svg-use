@@ -1,8 +1,8 @@
-[**@svg-use/vue**](../README.md)
+[**@svg-use/vue**](../../README.md)
 
 ---
 
-[@svg-use/vue](../README.md) / configKey
+[@svg-use/vue](../../README.md) / [index](../README.md) / configKey
 
 # Variable: configKey
 

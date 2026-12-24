@@ -1,8 +1,8 @@
-[**@svg-use/vue**](../README.md)
+[**@svg-use/vue**](../../README.md)
 
 ---
 
-[@svg-use/vue](../README.md) / provideSvgUseConfig
+[@svg-use/vue](../../README.md) / [index](../README.md) / provideSvgUseConfig
 
 # Function: provideSvgUseConfig()
 

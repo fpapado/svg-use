@@ -29,6 +29,12 @@ packageExtensions:
       vitest:
         optional: true
 
+# The Vue examples inject @svg-use/vue (dependenciesMeta) instead of linking it,
+# so that it uses the example's Vue (3.5) as an installed package would, and not
+# the 3.6 RC it builds and tests with. Re-sync the copies after a build.
+syncInjectedDepsAfterScripts:
+  - build
+
 requiredScripts:
   - build
   - check-types
