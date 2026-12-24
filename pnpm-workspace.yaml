@@ -46,3 +46,9 @@ catalogs:
     react-dom: 19.3.1
     "@types/react": 19.3.3
     "@types/react-dom": 19.3.0
+    vue: 3.5.47
+    "@vue/compiler-sfc": 3.5.47
+
+minimumReleaseAgeExclude:
+  # Vue Language Tools v4 alpha, for TypeScript 7.1's content mappers
+  - "@vue/content-mapper@4.0.0-alpha.13"

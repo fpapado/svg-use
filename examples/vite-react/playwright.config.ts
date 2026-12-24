@@ -4,7 +4,9 @@ import { defineConfig, devices } from '@playwright/test';
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
-  testDir: './e2e',
+  // Shared by all examples, so that they render the same SVGs (and match the
+  // same snapshots), whichever framework or bundler they use
+  testDir: '../e2e',
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */

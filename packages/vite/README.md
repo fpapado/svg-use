@@ -154,6 +154,9 @@ version of TypeScript.
 can use this as a playground for understanding the transformations, as well as
 the different moving parts, isolated from your own application's configuration.
 
+For Vue, [consult examples/vite-vue](/examples/vite-vue/), which uses
+[@svg-use/vue](/packages/vue/) as the `componentFactory`.
+
 ## Options
 
 ### getSvgIdAttribute?

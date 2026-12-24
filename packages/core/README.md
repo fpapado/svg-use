@@ -11,7 +11,7 @@ If you want to integrate svg-use into an existing pipeline, look into
 
 If you want to transform SVG for a reusable component library (instead of an
 application), or as a codegen step (instead of bundler plugins), then
-[consult the reusable library example](../../examples/shared-library/)
+[consult the reusable library example](../../examples/shared-react-library/)
 
 ## Quick start
 
