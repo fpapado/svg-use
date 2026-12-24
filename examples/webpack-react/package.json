@@ -1,7 +1,7 @@
 {
   "name": "webpack-react",
   "version": "1.0.0",
-  "private": "true",
+  "private": true,
   "description": "",
   "keywords": [],
   "license": "MIT",
@@ -21,7 +21,7 @@
     "shared-react-library": "workspace:*"
   },
   "devDependencies": {
-    "@svg-use/react": "workspace:^1.1.0",
+    "@svg-use/react": "workspace:^2.0.0",
     "@svg-use/webpack": "workspace:^",
     "@swc-node/register": "1.12.1",
     "@swc/core": "^1.16.30",

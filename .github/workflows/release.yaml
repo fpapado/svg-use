@@ -1,5 +1,11 @@
 name: Release
 
+# Versions packages, or stages them on npm. Staged versions are not public until
+# a maintainer approves them; see "Releasing" in CONTRIBUTING.md.
+#
+# npm's trusted publisher configuration refers to this file name, and to the
+# `npm` environment. Changing either breaks releases.
+
 on:
   push:
     branches:
@@ -10,46 +16,104 @@ concurrency: ${{ github.workflow }}-${{ github.ref }}
 permissions: {}
 
 jobs:
-  release:
+  select-mode:
+    name: Select mode
     # do not run on forks
     if: github.repository == 'fpapado/svg-use'
-    permissions:
-      pull-requests: write # to create a release pull request (changesets/action)
-      contents: write # to create the release itself (changesets/action)
-      id-token: write # OpenID Connect token needed for npm publish provenance
-    name: Release
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read # for actions/checkout
+    outputs:
+      # "version" if there are changesets, "publish" if there are versions that
+      # are not live on npm (including ones that are already staged), or "none"
+      mode: ${{ steps.select-mode.outputs.mode }}
+      publish-plan-artifact-id: ${{ steps.select-mode.outputs.publish-plan-artifact-id }}
     steps:
-      - name: Checkout Repo
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      # Installs the pnpm version from package.json's devEngines.packageManager
+      # field and the Node.js version from .nvmrc, then runs pnpm install
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          node-version-file: ".nvmrc"
+          require-lockfile: true
+      - id: select-mode
+        uses: changesets/action/select-mode@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+
+  version:
+    name: Create release pull request
+    needs: select-mode
+    if: needs.select-mode.outputs.mode == 'version'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # to push the release branch (changesets/action)
+      pull-requests: write # to create a release pull request (changesets/action)
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           # This makes Actions fetch all Git history so that Changesets can
           # generate changelogs with the correct commits
           fetch-depth: 0
-          # Needed by changesets/action to push the release branch and tags
-          persist-credentials: true
-      - name: Setup Node.js
-        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
-        with:
-          node-version-file: ".nvmrc"
-          registry-url: "https://registry.npmjs.org"
-      # Installs the pnpm version from package.json's devEngines.packageManager field, then
-      # runs pnpm install. Node.js comes from actions/setup-node above, which
-      # also configures the npm registry for publishing.
+          persist-credentials: false
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          node-version-file: false
-      - name: Create Release Pull Request or Publish to npm
-        id: changesets
-        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
+          node-version-file: ".nvmrc"
+          require-lockfile: true
+      - uses: changesets/action/version@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           # Calls out to `changeset version`, and also updates the lockfile
-          version: pnpm changeset:version
-          # We use a recursive pnpm script under the hood, to ensure that
-          # publishing runs topologically. Changesets does not do this out of
-          # the box. @see: https://github.com/changesets/changesets/issues/238
-          publish: pnpm changeset:release
-        env:
-          # Required for the action to correctly open PRs
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_CONFIG_PROVENANCE: true
+          script: pnpm changeset:version
+
+  # Runs all of the third-party build code, without access to any credentials
+  pack:
+    name: Build and pack
+    needs: select-mode
+    if: needs.select-mode.outputs.mode == 'publish'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read # for actions/checkout
+    outputs:
+      pack-dir-artifact-id: ${{ steps.pack.outputs.pack-dir-artifact-id }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          node-version-file: ".nvmrc"
+          require-lockfile: true
+      # Packing does not run prepublishOnly, so run it explicitly
+      - name: Build and check packages
+        run: pnpm --recursive run prepublishOnly
+      - id: pack
+        uses: changesets/action/pack@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        with:
+          publish-plan-artifact-id: ${{ needs.select-mode.outputs.publish-plan-artifact-id }}
+
+  # The only job that can authenticate to npm. Do not install dependencies here.
+  stage:
+    name: Stage on npm
+    needs: pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      contents: read # for actions/checkout
+      id-token: write # for npm trusted publishing and provenance
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          node-version-file: ".nvmrc"
+          install: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.pack.outputs.pack-dir-artifact-id }}
+          path: ${{ runner.temp }}/pack
+      - run: node scripts/release/stage.mts "$RUNNER_TEMP/pack" --provenance

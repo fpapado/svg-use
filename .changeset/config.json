@@ -6,6 +6,7 @@
   "fixed": [],
   "linked": [],
   "access": "public",
+  "stagedPublishing": true,
   "baseBranch": "main",
   "updateInternalDependencies": "minor",
   "bumpVersionsWithWorkspaceProtocolOnly": true,

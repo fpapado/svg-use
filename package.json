@@ -25,7 +25,6 @@
   "scripts": {
     "api-docs": "pnpm --recursive api-docs",
     "build": "pnpm --recursive run build",
-    "changeset:release": "pnpm build && changeset git-tag && pnpm --recursive publish --access public",
     "changeset:version": "changeset version && pnpm install --lockfile-only && oxfmt --no-error-on-unmatched-pattern \"**/CHANGELOG.md\"",
     "check-types": "pnpm --recursive run check-types",
     "format": "oxfmt",
