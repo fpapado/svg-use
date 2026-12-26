@@ -6,7 +6,7 @@ import {
 } from 'svgo';
 
 import type { Result } from './result.js';
-import { visit } from 'unist-util-visit';
+import { EXIT, visit } from 'unist-util-visit';
 import { fromXml } from 'xast-util-from-xml';
 import type {
   GetThemeSubstitutionFunction,
@@ -15,13 +15,47 @@ import type {
 import type { GetSvgIdFunction } from './getSvgIdAttribute.js';
 import { svgoMakeThemeable } from './theme/svgoMakeThemeable.js';
 
+/**
+ * An ad-hoc SVGO plugin, matching SVGO's built-in `removeDimensions` behavior
+ * on the root `<svg>` element only, so nested `<svg>` elements keep their own
+ * viewport dimensions.
+ */
+const removeRootDimensions: CustomPlugin = {
+  name: 'remove-root-dimensions',
+  fn: () => ({
+    element: {
+      enter: (element, parentNode) => {
+        if (element.name !== 'svg' || parentNode.type !== 'root') {
+          return;
+        }
+
+        if (element.attributes.viewBox != null) {
+          delete element.attributes.width;
+          delete element.attributes.height;
+        } else if (
+          element.attributes.width != null &&
+          element.attributes.height != null &&
+          !Number.isNaN(Number(element.attributes.width)) &&
+          !Number.isNaN(Number(element.attributes.height))
+        ) {
+          const width = Number(element.attributes.width);
+          const height = Number(element.attributes.height);
+          element.attributes.viewBox = `0 0 ${width} ${height}`;
+          delete element.attributes.width;
+          delete element.attributes.height;
+        }
+      },
+    },
+  }),
+};
+
 /** An ad-hoc SVGO plugin, to ensure that the root SVG element has an id. */
 const ensureRootId = (getSvgId: GetSvgIdFunction): CustomPlugin => ({
   name: 'ensure-root-id',
   fn: () => ({
     element: {
-      enter: (element) => {
-        if (element.name !== 'svg') {
+      enter: (element, parentNode) => {
+        if (element.name !== 'svg' || parentNode.type !== 'root') {
           return;
         }
 
@@ -44,18 +78,20 @@ export type UseHrefInfo = {
  * the outer one. This function extracts that information, for downstream use.
  */
 function extractDataForUseHref(root: XastRoot): Result<UseHrefInfo, string> {
-  let id, viewBox;
+  let id: string | undefined;
+  let viewBox: string | undefined;
 
-  visit(root, (svgRoot) => {
-    if (
-      svgRoot.type !== 'element' ||
-      (svgRoot.type === 'element' && svgRoot.name !== 'svg')
-    ) {
+  visit(root, (svgRoot, _index, parent) => {
+    if (svgRoot.type !== 'element' || parent?.type !== 'root') {
       return;
     }
 
-    id = svgRoot.attributes.id;
-    viewBox = svgRoot.attributes.viewBox;
+    if (svgRoot.name === 'svg') {
+      id = svgRoot.attributes.id;
+      viewBox = svgRoot.attributes.viewBox;
+    }
+
+    return EXIT;
   });
 
   if (!id) {
@@ -159,7 +195,7 @@ export function transformSvgForUseHref(
     plugins: [
       // convert width/height in the root to viewBox. This ensures better scaling.
       // TODO: Keep our ears open, in case this causes issues for some users.
-      'removeDimensions',
+      removeRootDimensions,
       ensureRootId(getSvgIdAttribute),
       // convert inline styles to attributes; useful as a setup for the themeing
       // transform, which only looks at attributes
