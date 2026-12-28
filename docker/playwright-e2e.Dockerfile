@@ -4,7 +4,7 @@
 # on them. Used primarily to update Linux snapshots (matching the GitHub Actions
 # runners) on other OSes and architectures. This matches what we do in
 # .github/worfklows/playwright.yaml, but locally.
-FROM node:26.15@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff AS base
+FROM node:26.15@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21 AS base
 
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
